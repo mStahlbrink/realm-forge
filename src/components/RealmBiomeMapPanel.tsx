@@ -35,6 +35,7 @@ import {
   type CalbrikMilestone,
   type RealmEventBoss,
 } from '../data/realmMap';
+import { getStatPotionMeta } from '../data/statPotions';
 import { ItemSprite } from './RotmgSprites';
 
 export interface RealmBiomeMapPanelProps {
@@ -193,29 +194,6 @@ const CALBRIK_ACCENT_STYLES: Record<
     step: 'text-rose-300/80',
   },
 };
-
-function getStatPotChipClass(pot: string): string {
-  switch (pot.toUpperCase()) {
-    case 'LIFE':
-      return 'border-sky-400/50 bg-sky-500/18 text-sky-200';
-    case 'MANA':
-      return 'border-yellow-400/50 bg-yellow-500/18 text-yellow-200';
-    case 'ATT':
-      return 'border-purple-400/45 bg-purple-500/16 text-purple-200';
-    case 'DEF':
-      return 'border-slate-400/45 bg-slate-500/20 text-slate-200';
-    case 'SPD':
-      return 'border-emerald-400/45 bg-emerald-500/16 text-emerald-200';
-    case 'DEX':
-      return 'border-orange-400/45 bg-orange-500/16 text-orange-200';
-    case 'VIT':
-      return 'border-rose-400/45 bg-rose-500/16 text-rose-200';
-    case 'WIS':
-      return 'border-indigo-400/45 bg-indigo-500/16 text-indigo-200';
-    default:
-      return 'border-[#2a3456] bg-[#090b12] text-slate-300';
-  }
-}
 
 function formatCountdown(ms: number): string {
   const clampedSec = Math.max(0, Math.ceil(ms / 1000));
@@ -631,16 +609,34 @@ export function RealmBiomeMapPanel({
                               <span className="mr-0.5 font-mono-stat text-[9px] font-bold uppercase tracking-wider text-slate-500">
                                 Pots:
                               </span>
-                              {meta.overworldPots.map((pot) => (
-                                <span
-                                  key={pot}
-                                  className={`rounded border px-1.5 py-0.5 font-mono-stat text-[10px] font-bold tracking-wider ${getStatPotChipClass(
-                                    pot,
-                                  )}`}
-                                >
-                                  {pot}
-                                </span>
-                              ))}
+                              {meta.overworldPots.map((pot) => {
+                                const potMeta = getStatPotionMeta(pot);
+                                if (!potMeta) {
+                                  return (
+                                    <span
+                                      key={pot}
+                                      className="inline-flex items-center rounded border border-[#2a3456] bg-[#090b12] px-1.5 py-0.5 font-mono-stat text-[10px] font-bold tracking-wider text-slate-300"
+                                    >
+                                      {pot}
+                                    </span>
+                                  );
+                                }
+                                return (
+                                  <span
+                                    key={pot}
+                                    title={potMeta.fullName}
+                                    className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono-stat text-[10px] font-bold tracking-wider ${potMeta.chipClass}`}
+                                  >
+                                    <img
+                                      src={potMeta.sprite}
+                                      alt={potMeta.fullName}
+                                      loading="lazy"
+                                      className="h-3.5 w-3.5 shrink-0 object-contain [image-rendering:pixelated]"
+                                    />
+                                    <span>{potMeta.shortLabel}</span>
+                                  </span>
+                                );
+                              })}
                             </>
                           ) : (
                             <span className="rounded border border-cyan-400/30 bg-cyan-500/10 px-1.5 py-0.5 font-mono-stat text-[10px] font-semibold text-cyan-200/90">

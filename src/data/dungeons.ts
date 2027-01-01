@@ -1,3 +1,5 @@
+import type { StatPotCode } from './statPotions';
+
 export type BiomeTier = 'Starter' | 'Adept' | 'Veteran';
 export type SpawnTier = BiomeTier | 'Chain / Sub-Dungeon' | 'Realm-Wide' | 'Event / Key';
 export type DungeonCategory =
@@ -30,7 +32,7 @@ export interface DungeonEntry {
   difficulty: number | null;
   category: DungeonCategory;
   exaltStats?: string[];
-  statPots?: string[];
+  statPots?: StatPotCode[];
   spawns: DungeonSpawn[];
   farmingTip?: string;
   lootFinderQuery: string;
@@ -222,6 +224,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/pirate-cave.png',
     difficulty: 1,
     category: 'Starter',
+    statPots: [],
     spawns: [
       {
         biome: 'Beach',
@@ -252,6 +255,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/forest-maze.png',
     difficulty: 1,
     category: 'Starter',
+    statPots: [],
     spawns: [
       {
         biome: 'Low Forest',
@@ -284,6 +288,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/spider-den.png',
     difficulty: 1.5,
     category: 'Starter',
+    statPots: [],
     spawns: [
       {
         biome: 'Mid Plains',
@@ -311,6 +316,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/forbidden-jungle.png',
     difficulty: 1.5,
     category: 'Starter',
+    statPots: [],
     spawns: [
       {
         biome: 'Nature Ruins',
@@ -389,7 +395,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/sprite-world.png',
     difficulty: 2.5,
     category: 'Starter',
-    statPots: ['DEX'],
+    statPots: ['DEX', 'DEF'],
     spawns: [
       {
         biome: 'Sprite Forest',
@@ -515,7 +521,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/candyland-hunting-grounds.png',
     difficulty: 3.5,
     category: 'Adept',
-    statPots: ['ATT', 'DEF', 'SPD', 'DEX', 'VIT', 'WIS'],
+    statPots: ['ATT', 'DEF', 'WIS'],
     spawns: [
       {
         biome: 'Abandoned City',
@@ -637,7 +643,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/cursed-library.gif',
     difficulty: 4,
     category: 'Adept',
-    statPots: ['WIS', 'VIT'],
+    statPots: ['WIS', 'VIT', 'ATT'],
     spawns: [
       {
         biome: 'Dead Church',
@@ -670,7 +676,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/mad-lab.gif',
     difficulty: 4,
     category: 'Adept',
-    statPots: ['WIS', 'DEF'],
+    statPots: ['WIS', 'DEF', 'ATT'],
     spawns: [
       {
         biome: 'Haunted Hallows',
@@ -749,7 +755,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/haunted-cemetery.gif',
     difficulty: 4.5,
     category: 'Adept',
-    statPots: ['SPD', 'WIS', 'VIT', 'DEF'],
+    statPots: ['SPD', 'DEF', 'ATT', 'DEX', 'VIT', 'WIS'],
     spawns: [
       {
         biome: 'Haunted Hallows',
@@ -772,6 +778,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/the-machine.png',
     difficulty: 4.5,
     category: 'Adept',
+    statPots: [],
     spawns: [
       {
         biome: 'Abandoned City',
@@ -789,7 +796,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/davy-jones-locker.png',
     difficulty: 5,
     category: 'Adept',
-    statPots: ['WIS', 'ATT'],
+    statPots: ['WIS', 'ATT', 'MANA'],
     spawns: [
       {
         biome: 'Deep Sea Abyss',
@@ -849,7 +856,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/the-crawling-depths.gif',
     difficulty: 5.5,
     category: 'Veteran',
-    statPots: ['MANA', 'GMANA', 'WIS'],
+    statPots: ['GDEF', 'GWIS', 'MANA', 'LIFE', 'DEF', 'WIS', 'SPD', 'VIT'],
     spawns: [
       {
         biome: 'Sanguine Forest',
@@ -877,7 +884,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/woodland-labyrinth.gif',
     difficulty: 5.5,
     category: 'Veteran',
-    statPots: ['VIT', 'GVIT', 'ATT'],
+    statPots: ['GVIT', 'GATT', 'LIFE', 'MANA'],
     spawns: [
       {
         biome: 'Haunted Hallows',
@@ -910,7 +917,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/deadwater-docks.gif',
     difficulty: 5.5,
     category: 'Veteran',
-    statPots: ['SPD', 'DEX', 'GSPD', 'GDEX'],
+    statPots: ['GSPD', 'GDEX', 'LIFE', 'MANA', 'SPD', 'DEX'],
     spawns: [
       {
         biome: 'Runic Tundra',
@@ -938,7 +945,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/parasite-chambers.gif',
     difficulty: 5.5,
     category: 'Veteran',
-    statPots: ['MANA', 'ATT'],
+    statPots: ['MANA'],
     spawns: [
       {
         biome: 'Sanguine Forest',
@@ -966,7 +973,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/the-tavern.png',
     difficulty: 5.5,
     category: 'Veteran',
-    statPots: ['GDEF', 'GVIT', 'GWIS'],
+    statPots: ['GVIT', 'VIT', 'MANA'],
     spawns: [
       {
         biome: 'Haunted Hallows',
@@ -994,7 +1001,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/heroic-undead-lair.png',
     difficulty: 6,
     category: 'Veteran',
-    statPots: ['GWIS'],
+    statPots: ['GWIS', 'WIS'],
     spawns: [
       {
         biome: 'Dead Church',
@@ -1040,7 +1047,21 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/sulfurous-wetlands.png',
     difficulty: 6,
     category: 'Veteran',
-    statPots: ['LIFE', 'VIT', 'GVIT'],
+    statPots: [
+      'GATT',
+      'GDEF',
+      'GSPD',
+      'GDEX',
+      'GVIT',
+      'GWIS',
+      'ATT',
+      'DEF',
+      'SPD',
+      'DEX',
+      'VIT',
+      'WIS',
+      'MANA',
+    ],
     spawns: [
       {
         biome: 'Sanguine Forest',
@@ -1068,7 +1089,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/mountain-temple.png',
     difficulty: 6,
     category: 'Veteran',
-    statPots: ['DEF', 'ATT', 'GDEF'],
+    statPots: ['GDEF', 'ATT', 'DEF', 'SPD', 'DEX', 'VIT', 'WIS', 'LIFE'],
     spawns: [
       {
         biome: 'Haunted Hallows',
@@ -1101,7 +1122,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/lair-of-draconis.png',
     difficulty: 6,
     category: 'Veteran',
-    statPots: ['DEF', 'ATT', 'WIS', 'VIT', 'LIFE'],
+    statPots: ['GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS', 'GMANA'],
     spawns: [
       {
         biome: 'Abandoned City',
@@ -1134,7 +1155,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/tomb-of-the-ancients.png',
     difficulty: 6,
     category: 'Veteran',
-    statPots: ['LIFE'],
+    statPots: ['LIFE', 'GATT', 'GDEF', 'GSPD', 'ATT', 'DEF', 'SPD'],
     spawns: [
       {
         biome: 'Dead Church',
@@ -1167,7 +1188,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/the-third-dimension.png',
     difficulty: 6,
     category: 'Veteran',
-    statPots: ['WIS', 'DEF', 'GWIS'],
+    statPots: ['GATT', 'GWIS', 'LIFE', 'MANA', 'DEF', 'VIT', 'ATT', 'SPD', 'DEX', 'WIS'],
     spawns: [
       {
         biome: 'Sprite Forest',
@@ -1200,7 +1221,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 5,
     category: 'Exaltation',
     exaltStats: ['SPD'],
-    statPots: ['GSPD', 'GMANA'],
+    statPots: ['GSPD', 'GMANA', 'GDEF', 'GWIS', 'LIFE'],
     spawns: [
       {
         biome: 'Runic Tundra',
@@ -1224,7 +1245,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 7,
     category: 'Exaltation',
     exaltStats: ['DEX'],
-    statPots: ['GLIFE', 'GDEX'],
+    statPots: ['GDEX', 'GLIFE', 'LIFE', 'DEF'],
     spawns: [
       {
         biome: 'Floral Escape',
@@ -1243,7 +1264,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 7.5,
     category: 'Exaltation',
     exaltStats: ['SPD'],
-    statPots: ['GLIFE', 'GMANA', 'GSPD'],
+    statPots: ['LIFE', 'MANA'],
     spawns: [
       {
         biome: 'Lost Halls',
@@ -1262,7 +1283,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 7.5,
     category: 'Exaltation',
     exaltStats: ['WIS'],
-    statPots: ['GWIS', 'GVIT', 'GLIFE'],
+    statPots: ['LIFE', 'GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'Carboniferous',
@@ -1291,7 +1312,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 7.5,
     category: 'Exaltation',
     exaltStats: ['WIS'],
-    statPots: ['GWIS', 'GVIT', 'GLIFE', 'GMANA'],
+    statPots: ['LIFE', 'GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'Fungal Cavern',
@@ -1310,7 +1331,19 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8,
     category: 'Exaltation',
     exaltStats: ['ATT'],
-    statPots: ['GATT', 'GMANA', 'GLIFE'],
+    statPots: [
+      'GDEF',
+      'GMANA',
+      'GATT',
+      'GSPD',
+      'GVIT',
+      'GWIS',
+      'ATT',
+      'SPD',
+      'VIT',
+      'WIS',
+      'MANA',
+    ],
     spawns: [
       {
         biome: 'Any Veteran Biome',
@@ -1334,7 +1367,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8,
     category: 'Exaltation',
     exaltStats: ['VIT'],
-    statPots: ['GVIT', 'GDEF', 'GLIFE'],
+    statPots: ['GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'Runic Tundra',
@@ -1358,7 +1391,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8,
     category: 'Exaltation',
     exaltStats: ['DEF'],
-    statPots: ['GLIFE', 'GMANA', 'GDEF'],
+    statPots: ['ATT', 'DEF', 'LIFE', 'MANA', 'SPD', 'DEX', 'VIT', 'WIS'],
     spawns: [
       {
         biome: 'Sanguine Forest',
@@ -1382,7 +1415,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8.5,
     category: 'Exaltation',
     exaltStats: ['DEX'],
-    statPots: ['GLIFE', 'GDEX'],
+    statPots: ['GDEX', 'GLIFE', 'LIFE', 'DEF'],
     spawns: [
       {
         biome: 'Floral Escape',
@@ -1401,7 +1434,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8.5,
     category: 'Exaltation',
     exaltStats: ['WIS'],
-    statPots: ['GWIS', 'GVIT'],
+    statPots: ['LIFE', 'GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'Carboniferous',
@@ -1425,7 +1458,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8.5,
     category: 'Exaltation',
     exaltStats: ['MANA'],
-    statPots: ['GLIFE', 'GMANA'],
+    statPots: ['LIFE', 'MANA'],
     spawns: [
       {
         biome: 'Lost Halls',
@@ -1444,7 +1477,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 9,
     category: 'Exaltation',
     exaltStats: ['ATT', 'MANA', 'LIFE'],
-    statPots: ['GLIFE', 'GMANA', 'GATT'],
+    statPots: ['GLIFE', 'GVIT', 'GWIS', 'GATT', 'GDEF', 'GSPD', 'GDEX', 'GMANA'],
     spawns: [
       {
         biome: 'Carboniferous',
@@ -1468,7 +1501,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 9,
     category: 'Exaltation',
     exaltStats: ['VIT'],
-    statPots: ['GVIT', 'GDEF', 'GLIFE'],
+    statPots: ['GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'Runic Tundra',
@@ -1511,7 +1544,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 10,
     category: 'Exaltation',
     exaltStats: ['ATT', 'MANA', 'LIFE'],
-    statPots: ['GLIFE', 'GMANA', 'GATT', 'GDEF'],
+    statPots: ['GATT', 'GDEF', 'GMANA', 'GWIS', 'GVIT', 'GLIFE'],
     spawns: [
       {
         biome: 'Carboniferous',
@@ -1538,7 +1571,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/oryx-s-castle.png',
     difficulty: 5,
     category: 'Oryx & Court',
-    statPots: ['DEF', 'ATT'],
+    statPots: ['DEF', 'ATT', 'VIT'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1556,7 +1589,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/oryx-s-chamber.png',
     difficulty: 5.5,
     category: 'Oryx & Court',
-    statPots: ['ATT', 'DEF', 'VIT', 'WIS'],
+    statPots: ['ATT', 'DEF'],
     spawns: [
       {
         biome: "Oryx's Castle",
@@ -1574,7 +1607,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/wine-cellar.png',
     difficulty: 6,
     category: 'Oryx & Court',
-    statPots: ['ATT', 'DEF', 'SPD', 'DEX', 'VIT', 'WIS'],
+    statPots: ['ATT', 'DEF', 'VIT', 'WIS'],
     spawns: [
       {
         biome: "Oryx's Chamber",
@@ -1592,7 +1625,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/puppet-master-s-encore.png',
     difficulty: 5.5,
     category: 'Oryx & Court',
-    statPots: ['ATT', 'DEF'],
+    statPots: ['ATT', 'DEF', 'MANA'],
     spawns: [
       {
         biome: 'Sanguine Forest',
@@ -1620,7 +1653,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/cnidarian-reef.png',
     difficulty: 5.5,
     category: 'Oryx & Court',
-    statPots: ['MANA', 'WIS'],
+    statPots: ['GATT', 'GDEF', 'MANA'],
     spawns: [
       {
         biome: 'Coral Reefs',
@@ -1643,7 +1676,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/lair-of-shaitan.png',
     difficulty: 6,
     category: 'Oryx & Court',
-    statPots: ['ATT', 'DEF'],
+    statPots: ['ATT', 'LIFE', 'VIT'],
     spawns: [
       {
         biome: 'Risen Hell',
@@ -1666,7 +1699,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/secluded-thicket.png',
     difficulty: 6.5,
     category: 'Oryx & Court',
-    statPots: ['MANA', 'LIFE'],
+    statPots: ['ATT', 'DEF', 'MANA', 'LIFE'],
     spawns: [
       {
         biome: 'Floral Escape',
@@ -1689,7 +1722,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/high-tech-terror.png',
     difficulty: 6.5,
     category: 'Oryx & Court',
-    statPots: ['ATT', 'DEF', 'GATT'],
+    statPots: ['GWIS', 'MANA', 'LIFE'],
     spawns: [
       {
         biome: 'Deep Sea Abyss',
@@ -1716,7 +1749,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/malogia.png',
     difficulty: 5,
     category: 'Alien & Neo',
-    statPots: ['VIT'],
+    statPots: ['ATT', 'DEF', 'SPD', 'DEX', 'VIT', 'WIS'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1734,7 +1767,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/untaris.png',
     difficulty: 5,
     category: 'Alien & Neo',
-    statPots: ['WIS'],
+    statPots: ['ATT', 'DEF', 'SPD', 'DEX', 'VIT', 'WIS'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1752,7 +1785,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/katalund.png',
     difficulty: 5,
     category: 'Alien & Neo',
-    statPots: ['DEX'],
+    statPots: ['ATT', 'DEF', 'SPD', 'DEX', 'VIT', 'WIS'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1770,7 +1803,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/forax.png',
     difficulty: 5,
     category: 'Alien & Neo',
-    statPots: ['SPD'],
+    statPots: ['ATT', 'DEF', 'SPD', 'DEX', 'VIT', 'WIS'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1789,7 +1822,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8,
     category: 'Alien & Neo',
     exaltStats: ['VIT'],
-    statPots: ['GVIT', 'GLIFE'],
+    statPots: ['GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1808,7 +1841,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8,
     category: 'Alien & Neo',
     exaltStats: ['WIS'],
-    statPots: ['GWIS', 'GLIFE'],
+    statPots: ['GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1827,7 +1860,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8,
     category: 'Alien & Neo',
     exaltStats: ['DEX'],
-    statPots: ['GDEX', 'GLIFE'],
+    statPots: ['GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1846,7 +1879,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     difficulty: 8,
     category: 'Alien & Neo',
     exaltStats: ['SPD'],
-    statPots: ['GSPD', 'GLIFE'],
+    statPots: ['GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1868,6 +1901,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/beachzone.png',
     difficulty: 1,
     category: 'Event & Special',
+    statPots: [],
     spawns: [
       {
         biome: 'Coral Reefs',
@@ -1885,6 +1919,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/santa-workshop.png',
     difficulty: 1,
     category: 'Event & Special',
+    statPots: [],
     spawns: [
       {
         biome: 'Oryxmas Event Key',
@@ -1902,6 +1937,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/rainbow-road.png',
     difficulty: null,
     category: 'Event & Special',
+    statPots: ['SPD'],
     spawns: [
       {
         biome: 'The Realm',
@@ -1919,6 +1955,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/battle-for-the-nexus.png',
     difficulty: 5,
     category: 'Event & Special',
+    statPots: [],
     spawns: [
       {
         biome: 'Key',
@@ -1936,6 +1973,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/stromwell-s-rift-i.png',
     difficulty: 5,
     category: 'Event & Special',
+    statPots: [],
     spawns: [
       {
         biome: 'The Realm',
@@ -1953,7 +1991,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/belladonna-s-garden.png',
     difficulty: 5.5,
     category: 'Event & Special',
-    statPots: ['ATT', 'DEF'],
+    statPots: ['ATT', 'DEF', 'SPD', 'DEX', 'VIT', 'WIS'],
     spawns: [
       {
         biome: 'Sprite Forest',
@@ -1971,7 +2009,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/queen-bunny-chamber.png',
     difficulty: 5.5,
     category: 'Event & Special',
-    statPots: ['LIFE', 'MANA'],
+    statPots: [],
     spawns: [
       {
         biome: 'Relentless Springs',
@@ -1989,6 +2027,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/mad-god-mayhem.png',
     difficulty: 6,
     category: 'Event & Special',
+    statPots: [],
     spawns: [
       {
         biome: 'The Realm',
@@ -2024,7 +2063,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/trials-of-cronus.png',
     difficulty: 6.5,
     category: 'Event & Special',
-    statPots: ['GLIFE', 'GMANA'],
+    statPots: [],
     spawns: [
       {
         biome: 'Abandoned City',
@@ -2042,7 +2081,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/hidden-interregnum.png',
     difficulty: null,
     category: 'Event & Special',
-    statPots: ['GLIFE', 'GMANA'],
+    statPots: ['GATT', 'GDEF', 'GSPD', 'GDEX', 'GVIT', 'GWIS'],
     spawns: [
       {
         biome: 'Tinkerer',
@@ -2060,6 +2099,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/the-time-chamber.png',
     difficulty: null,
     category: 'Event & Special',
+    statPots: [],
     spawns: [
       {
         biome: 'Abandoned City',
@@ -2077,6 +2117,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/stromwell-s-rift-ii.png',
     difficulty: 7.5,
     category: 'Event & Special',
+    statPots: [],
     spawns: [
       {
         biome: 'The Realm',
@@ -2094,6 +2135,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/white-snake-invasion-3.png',
     difficulty: 8.5,
     category: 'Event & Special',
+    statPots: ['GLIFE', 'GMANA'],
     spawns: [
       {
         biome: 'The Realm',
@@ -2111,6 +2153,7 @@ export const ALL_DUNGEONS: DungeonEntry[] = [
     sprite: 'sprites/dungeons/stromwell-s-rift-iii.png',
     difficulty: 10,
     category: 'Event & Special',
+    statPots: [],
     spawns: [
       {
         biome: 'The Realm',

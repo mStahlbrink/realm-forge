@@ -8,6 +8,7 @@ import {
   ChevronUp,
   Compass,
   Filter,
+  FlaskConical,
   GitBranch,
   Globe,
   KeyRound,
@@ -40,6 +41,19 @@ import {
   getDungeonSurvival,
   type DungeonSurvivalGuide,
 } from '../data/dungeonSurvival';
+import {
+  BASE_STAT_POTIONS,
+  STAT_POTIONS_BY_CODE,
+  type BaseStatPot,
+  type StatPotCode,
+} from '../data/statPotions';
+import {
+  dungeonDropsBaseStat,
+  dungeonHasAnyGreaterPot,
+  getDungeonBossPotions,
+  scoreDungeonPotionMatch,
+  type BossPotionDrop,
+} from '../data/dungeonPotions';
 import { RealmBiomeMapPanel } from './RealmBiomeMapPanel';
 
 export interface DungeonsViewProps {
@@ -158,6 +172,10 @@ const EXALT_SOURCE_COUNT = ALL_DUNGEONS.filter(
 ).length;
 
 const SURVIVAL_GUIDE_COUNT = Object.keys(DUNGEON_SURVIVAL_BY_ID).length;
+
+const DUNGEON_PROGRESSION_INDEX = new Map<string, number>(
+  ALL_DUNGEONS.map((dungeon, idx) => [dungeon.id, idx]),
+);
 
 const THREAT_LEVEL_STYLES: Record<
   DungeonSurvivalGuide['threatLevel'],
@@ -290,6 +308,13 @@ function matchesSearchTokens(dungeon: DungeonEntry, tokens: string[]): boolean {
     (s) => s.biome.toLowerCase() === 'any veteran biome',
   );
   const survival = getDungeonSurvival(dungeon.id);
+  const bossPotions = getDungeonBossPotions(dungeon.id);
+  const bossPotionSearchText = bossPotions.drops
+    .map((drop) => {
+      const meta = STAT_POTIONS_BY_CODE[drop.code];
+      return `${drop.code} ${meta.shortLabel} ${meta.name} ${meta.fullName} ${meta.isGreater ? 'greater' : ''} ${drop.boss} ${drop.kind}`;
+    })
+    .join(' ');
 
   const haystack = [
     dungeon.name,
@@ -297,6 +322,10 @@ function matchesSearchTokens(dungeon: DungeonEntry, tokens: string[]): boolean {
     dungeon.exaltStats?.join(' ') ?? '',
     dungeon.exaltStats?.length ? 'exalt exaltation' : '',
     dungeon.statPots?.join(' ') ?? '',
+    bossPotionSearchText,
+    bossPotions.bossSummary,
+    bossPotions.emptyNote ?? '',
+    bossPotions.mysteryStatPot ? 'mystery stat pot mystery pot' : '',
     dungeon.farmingTip ?? '',
     dungeon.difficulty !== null ? `${dungeon.difficulty} ${dungeon.difficulty}/10` : 'unrated',
     ...dungeon.spawns.map(
@@ -354,28 +383,57 @@ function getDifficultyBadgeClass(difficulty: number | null): string {
   return 'border-rose-400/50 bg-rose-500/15 text-rose-200';
 }
 
-function getStatPotClass(pot: string): string {
-  const base = pot.startsWith('G') && pot.length > 3 ? pot.slice(1) : pot;
-  switch (base) {
-    case 'LIFE':
-      return 'border-sky-400/40 bg-sky-500/12 text-sky-200';
-    case 'MANA':
-      return 'border-yellow-400/40 bg-yellow-500/12 text-yellow-200';
-    case 'ATT':
-      return 'border-purple-400/40 bg-purple-500/12 text-purple-200';
-    case 'DEF':
-      return 'border-slate-400/40 bg-slate-500/15 text-slate-200';
-    case 'SPD':
-      return 'border-emerald-400/40 bg-emerald-500/12 text-emerald-200';
-    case 'DEX':
-      return 'border-orange-400/40 bg-orange-500/12 text-orange-200';
-    case 'VIT':
-      return 'border-rose-400/40 bg-rose-500/12 text-rose-200';
-    case 'WIS':
-      return 'border-indigo-400/40 bg-indigo-500/12 text-indigo-200';
-    default:
-      return 'border-[#2a3456] bg-[#090b12] text-slate-300';
+function getDropKindLabel(drop: BossPotionDrop): string {
+  if (drop.kind === 'guaranteed') {
+    return drop.optional
+      ? 'Guaranteed drop (Optional/T-Room boss)'
+      : 'Guaranteed boss drop';
   }
+  if (drop.kind === 'pool') {
+    return drop.optional
+      ? 'Guaranteed random from pool (Optional/T-Room boss)'
+      : 'Guaranteed random from pool';
+  }
+  return drop.optional ? 'Chance drop (Optional/T-Room boss)' : 'Chance drop';
+}
+
+function isDropHighlighted(
+  code: StatPotCode,
+  selectedPots: BaseStatPot[],
+  greaterOnly: boolean,
+): boolean {
+  const meta = STAT_POTIONS_BY_CODE[code];
+  if (selectedPots.length > 0) {
+    return (
+      selectedPots.includes(meta.baseStat) && (!greaterOnly || meta.isGreater)
+    );
+  }
+  return greaterOnly && meta.isGreater;
+}
+
+function sortDropsForCompactStrip(
+  drops: BossPotionDrop[],
+  selectedPots: BaseStatPot[],
+  greaterOnly: boolean,
+): BossPotionDrop[] {
+  const deduped: BossPotionDrop[] = [];
+  const seenCodes = new Set<StatPotCode>();
+  for (const drop of drops) {
+    if (!seenCodes.has(drop.code)) {
+      seenCodes.add(drop.code);
+      deduped.push(drop);
+    }
+  }
+
+  if (selectedPots.length === 0 && !greaterOnly) {
+    return deduped;
+  }
+
+  return [...deduped].sort((a, b) => {
+    const aMatch = isDropHighlighted(a.code, selectedPots, greaterOnly) ? 1 : 0;
+    const bMatch = isDropHighlighted(b.code, selectedPots, greaterOnly) ? 1 : 0;
+    return bMatch - aMatch;
+  });
 }
 
 function renderSpawnTierIcon(tier: SpawnTier) {
@@ -404,6 +462,9 @@ export function DungeonsView({
   );
   const [exaltOnly, setExaltOnly] = useState<boolean>(false);
   const [survivalOnly, setSurvivalOnly] = useState<boolean>(false);
+  const [selectedPots, setSelectedPots] = useState<BaseStatPot[]>([]);
+  const [greaterOnly, setGreaterOnly] = useState<boolean>(false);
+  const [potMatchMode, setPotMatchMode] = useState<'all' | 'any'>('all');
   const [expandedSurvivalIds, setExpandedSurvivalIds] = useState<Record<string, boolean>>({});
   const [sortMode, setSortMode] = useState<SortMode>('progression');
   const [nonBiomeExpanded, setNonBiomeExpanded] = useState<boolean>(true);
@@ -415,6 +476,9 @@ export function DungeonsView({
       setCategoryFilter('All');
       setExaltOnly(false);
       setSurvivalOnly(false);
+      setSelectedPots([]);
+      setGreaterOnly(false);
+      setPotMatchMode('all');
       if (!initialBiome || initialBiome.trim() === '') {
         setSelectedBiome(null);
       }
@@ -428,6 +492,9 @@ export function DungeonsView({
       setCategoryFilter('All');
       setExaltOnly(false);
       setSurvivalOnly(false);
+      setSelectedPots([]);
+      setGreaterOnly(false);
+      setPotMatchMode('all');
       if (!initialQuery || initialQuery.trim() === '') {
         setSearchQuery('');
       }
@@ -439,8 +506,8 @@ export function DungeonsView({
     return normalized ? normalized.split(/\s+/).filter(Boolean) : [];
   }, [searchQuery]);
 
-  // Dungeons matching search + biome + exalt/survival toggles (used to compute live category pill counts)
-  const preCategoryDungeons = useMemo(() => {
+  // Dungeons matching search + biome + exalt/survival toggles (before category & potion filters)
+  const baseContextDungeons = useMemo(() => {
     return ALL_DUNGEONS.filter((dungeon) => {
       if (exaltOnly && !(dungeon.exaltStats && dungeon.exaltStats.length > 0)) {
         return false;
@@ -453,6 +520,42 @@ export function DungeonsView({
       return true;
     });
   }, [exaltOnly, survivalOnly, selectedBiome, searchTokens]);
+
+  // Live matching dungeon counts for each of the 8 stat potion buttons
+  const potionCounts = useMemo(() => {
+    const scoped =
+      categoryFilter === 'All'
+        ? baseContextDungeons
+        : baseContextDungeons.filter((d) => d.category === categoryFilter);
+
+    const counts = {} as Record<BaseStatPot, number>;
+    for (const pot of BASE_STAT_POTIONS) {
+      counts[pot.baseStat] = scoped.filter((dungeon) =>
+        dungeonDropsBaseStat(dungeon.id, pot.baseStat, { greaterOnly }),
+      ).length;
+    }
+    return counts;
+  }, [baseContextDungeons, categoryFilter, greaterOnly]);
+
+  // Dungeons matching search + biome + exalt/survival + potion filters (used for live category pill counts)
+  const preCategoryDungeons = useMemo(() => {
+    return baseContextDungeons.filter((dungeon) => {
+      if (selectedPots.length > 0) {
+        if (potMatchMode === 'all') {
+          return selectedPots.every((p) =>
+            dungeonDropsBaseStat(dungeon.id, p, { greaterOnly }),
+          );
+        }
+        return selectedPots.some((p) =>
+          dungeonDropsBaseStat(dungeon.id, p, { greaterOnly }),
+        );
+      }
+      if (greaterOnly) {
+        return dungeonHasAnyGreaterPot(dungeon.id);
+      }
+      return true;
+    });
+  }, [baseContextDungeons, selectedPots, potMatchMode, greaterOnly]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryFilter, number> = {
@@ -479,7 +582,20 @@ export function DungeonsView({
         ? preCategoryDungeons
         : preCategoryDungeons.filter((d) => d.category === categoryFilter);
 
-    if (sortMode === 'progression') return list;
+    if (sortMode === 'progression') {
+      if (selectedPots.length === 0) return list;
+
+      return [...list].sort((a, b) => {
+        const scoreDiff =
+          scoreDungeonPotionMatch(b.id, selectedPots, greaterOnly) -
+          scoreDungeonPotionMatch(a.id, selectedPots, greaterOnly);
+        if (scoreDiff !== 0) return scoreDiff;
+        return (
+          (DUNGEON_PROGRESSION_INDEX.get(a.id) ?? 0) -
+          (DUNGEON_PROGRESSION_INDEX.get(b.id) ?? 0)
+        );
+      });
+    }
 
     return [...list].sort((a, b) => {
       if (sortMode === 'name') {
@@ -492,7 +608,7 @@ export function DungeonsView({
       }
       return a.name.localeCompare(b.name);
     });
-  }, [preCategoryDungeons, categoryFilter, sortMode]);
+  }, [preCategoryDungeons, categoryFilter, sortMode, selectedPots, greaterOnly]);
 
   const filteredIdSet = useMemo(
     () => new Set(filteredDungeons.map((d) => d.id)),
@@ -515,12 +631,26 @@ export function DungeonsView({
     categoryFilter !== 'All' ||
     selectedBiome !== null ||
     exaltOnly ||
-    survivalOnly;
+    survivalOnly ||
+    selectedPots.length > 0 ||
+    greaterOnly;
 
   const handleToggleBiome = (biomeName: string) => {
     setSelectedBiome((prev) =>
       prev && prev.toLowerCase() === biomeName.toLowerCase() ? null : biomeName,
     );
+  };
+
+  const handleTogglePot = (stat: BaseStatPot) => {
+    setSelectedPots((prev) =>
+      prev.includes(stat) ? prev.filter((item) => item !== stat) : [...prev, stat],
+    );
+  };
+
+  const handleClearPotions = () => {
+    setSelectedPots([]);
+    setGreaterOnly(false);
+    setPotMatchMode('all');
   };
 
   const handleToggleSurvival = (dungeonId: string) => {
@@ -536,6 +666,9 @@ export function DungeonsView({
     setSelectedBiome(null);
     setExaltOnly(false);
     setSurvivalOnly(false);
+    setSelectedPots([]);
+    setGreaterOnly(false);
+    setPotMatchMode('all');
     setSortMode('progression');
   };
 
@@ -555,10 +688,23 @@ export function DungeonsView({
         .map((biome) => {
           const allInBiome = getDungeonsForBiome(biome.name);
           const matchedInBiome = allInBiome.filter((d) => filteredIdSet.has(d.id));
+          const orderedDungeons =
+            selectedPots.length > 0 && sortMode === 'progression'
+              ? [...matchedInBiome].sort((a, b) => {
+                  const scoreDiff =
+                    scoreDungeonPotionMatch(b.id, selectedPots, greaterOnly) -
+                    scoreDungeonPotionMatch(a.id, selectedPots, greaterOnly);
+                  if (scoreDiff !== 0) return scoreDiff;
+                  return (
+                    (DUNGEON_PROGRESSION_INDEX.get(a.id) ?? 0) -
+                    (DUNGEON_PROGRESSION_INDEX.get(b.id) ?? 0)
+                  );
+                })
+              : matchedInBiome;
           return {
             biome,
             totalCount: allInBiome.length,
-            dungeons: matchedInBiome,
+            dungeons: orderedDungeons,
           };
         })
         .filter((entry) => entry.dungeons.length > 0 || !hasActiveFilters);
@@ -568,7 +714,14 @@ export function DungeonsView({
         biomes,
       };
     }).filter((section) => section.biomes.length > 0);
-  }, [selectedBiome, filteredIdSet, hasActiveFilters]);
+  }, [
+    selectedBiome,
+    filteredIdSet,
+    hasActiveFilters,
+    selectedPots,
+    greaterOnly,
+    sortMode,
+  ]);
 
   const hasAnyBiomeViewResults =
     visibleBiomeSections.length > 0 || filteredNonBiomeDungeons.length > 0;
@@ -774,7 +927,11 @@ export function DungeonsView({
                     aria-label="Sort dungeons"
                     className="rounded-xl border border-[#253050] bg-[#090b12] py-2 pr-7 pl-8 font-display text-xs font-semibold text-slate-200 transition-colors focus:border-amber-400/60 focus:outline-none"
                   >
-                    <option value="progression">Progression Order</option>
+                    <option value="progression">
+                      {selectedPots.length > 0
+                        ? 'Best Boss Farms First'
+                        : 'Progression Order'}
+                    </option>
                     <option value="difficulty-asc">Difficulty: Low → High</option>
                     <option value="difficulty-desc">Difficulty: High → Low</option>
                     <option value="name">Name: A → Z</option>
@@ -915,6 +1072,159 @@ export function DungeonsView({
               </div>
             </div>
           )}
+
+          {/* Stat Potion Filter Bar (Directly Under Quick Realm Biome Filter, hidden in Map mode) */}
+          {viewMode !== 'map' && (
+            <div className="mt-4 border-t border-[#1c233b] pt-4">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-1.5 font-mono-stat text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                    <FlaskConical className="h-3 w-3 text-cyan-400/80" />
+                    <span>Stat Potion Filter · Click Potions to Filter Boss Drops</span>
+                  </div>
+
+                  {selectedPots.length > 0 && sortMode === 'progression' && (
+                    <span
+                      title="Dedicated guaranteed boss potion farms are sorted to the top automatically. Switch the Sort dropdown to override."
+                      className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-2 py-0.5 font-mono-stat text-[10px] font-semibold text-emerald-200"
+                    >
+                      <ArrowDownUp className="h-2.5 w-2.5" />
+                      <span>Best Boss Farms First</span>
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Greater Only Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setGreaterOnly((prev) => !prev)}
+                    aria-pressed={greaterOnly}
+                    title="Filter to dungeons whose bosses drop Greater Stat Potions (G-*)"
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono-stat text-[11px] font-semibold transition-all ${
+                      greaterOnly
+                        ? 'border-amber-400/75 bg-gradient-to-r from-amber-500/25 to-purple-500/20 text-amber-100 shadow-sm shadow-amber-950/60 ring-1 ring-amber-400/35'
+                        : 'border-[#253050] bg-[#090b12] text-slate-300 hover:border-amber-400/45 hover:text-amber-200'
+                    }`}
+                  >
+                    <Sparkles
+                      className={`h-3 w-3 ${greaterOnly ? 'text-amber-300' : 'text-slate-400'}`}
+                    />
+                    <span>Greater Only</span>
+                  </button>
+
+                  {/* Match: All / Match: Any Toggle (when 2+ potions selected) */}
+                  {selectedPots.length >= 2 && (
+                    <div
+                      role="group"
+                      aria-label="Potion filter match mode"
+                      className="inline-flex items-center rounded-lg border border-[#253050] bg-[#090b12] p-0.5 font-mono-stat text-[10px] font-semibold"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setPotMatchMode('all')}
+                        aria-pressed={potMatchMode === 'all'}
+                        title="Show dungeons whose bosses drop ALL selected potions"
+                        className={`rounded-md px-2 py-0.5 transition-all ${
+                          potMatchMode === 'all'
+                            ? 'bg-amber-500/25 text-amber-100 ring-1 ring-amber-400/45'
+                            : 'text-slate-400 hover:text-slate-200'
+                        }`}
+                      >
+                        Match: All
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPotMatchMode('any')}
+                        aria-pressed={potMatchMode === 'any'}
+                        title="Show dungeons whose bosses drop ANY of the selected potions"
+                        className={`rounded-md px-2 py-0.5 transition-all ${
+                          potMatchMode === 'any'
+                            ? 'bg-cyan-500/25 text-cyan-100 ring-1 ring-cyan-400/45'
+                            : 'text-slate-400 hover:text-slate-200'
+                        }`}
+                      >
+                        Match: Any
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Active Potion Summary + Clear Button */}
+                  {(selectedPots.length > 0 || greaterOnly) && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-md border border-amber-400/45 bg-amber-500/15 px-2 py-0.5 font-mono-stat text-[11px] font-semibold text-amber-200">
+                        {selectedPots.length > 0
+                          ? `Pots: ${selectedPots
+                              .map((p) => (greaterOnly ? `G-${p}` : p))
+                              .join(potMatchMode === 'all' ? ' + ' : ' / ')}`
+                          : 'Greater Pots'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleClearPotions}
+                        className="inline-flex items-center gap-1 rounded-md border border-rose-400/40 bg-rose-500/12 px-2 py-0.5 font-mono-stat text-[11px] font-semibold text-rose-200 transition-colors hover:bg-rose-500/22"
+                      >
+                        <X className="h-3 w-3" />
+                        <span>Clear Potions</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 8 Stat Potion Icon Buttons */}
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-8">
+                {BASE_STAT_POTIONS.map((pot) => {
+                  const displayCode = (
+                    greaterOnly ? `G${pot.code}` : pot.code
+                  ) as StatPotCode;
+                  const displayMeta = STAT_POTIONS_BY_CODE[displayCode];
+                  const isSelected = selectedPots.includes(pot.baseStat);
+                  const count = potionCounts[pot.baseStat];
+
+                  return (
+                    <button
+                      key={pot.baseStat}
+                      type="button"
+                      onClick={() => handleTogglePot(pot.baseStat)}
+                      aria-pressed={isSelected}
+                      title={
+                        greaterOnly
+                          ? `Filter dungeons whose bosses drop ${displayMeta.fullName} — ${count} ${count === 1 ? 'dungeon' : 'dungeons'}`
+                          : `Filter dungeons whose bosses drop ${pot.fullName} (or Greater ${pot.name}) — ${count} ${count === 1 ? 'dungeon' : 'dungeons'}`
+                      }
+                      className={`flex items-center gap-1.5 rounded-xl border px-2 py-1.5 text-left transition-all ${
+                        isSelected
+                          ? displayMeta.buttonActiveClass
+                          : displayMeta.buttonInactiveClass
+                      } ${count === 0 && !isSelected ? 'opacity-50' : ''}`}
+                    >
+                      <img
+                        src={displayMeta.sprite}
+                        alt={displayMeta.fullName}
+                        className="h-5 w-5 shrink-0 object-contain [image-rendering:pixelated]"
+                      />
+                      <div className="min-w-0 flex-1 leading-tight">
+                        <div className="whitespace-nowrap font-mono-stat text-[11px] font-bold tracking-wide">
+                          {displayMeta.shortLabel}
+                        </div>
+                        <div className="truncate text-[10px] opacity-75">{pot.name}</div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded px-1.5 py-0.5 font-mono-stat text-[10px] font-bold ${
+                          isSelected
+                            ? 'bg-black/30 text-white'
+                            : 'bg-[#090b12]/70 opacity-85'
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -980,9 +1290,12 @@ export function DungeonsView({
                   key={dungeon.id}
                   dungeon={dungeon}
                   selectedBiome={selectedBiome}
+                  selectedPots={selectedPots}
+                  greaterOnly={greaterOnly}
                   isSurvivalExpanded={Boolean(expandedSurvivalIds[dungeon.id])}
                   onToggleSurvival={() => handleToggleSurvival(dungeon.id)}
                   onToggleBiome={handleToggleBiome}
+                  onTogglePot={handleTogglePot}
                   onOpenLootFinder={onOpenLootFinder}
                 />
               ))}
@@ -1126,6 +1439,13 @@ export function DungeonsView({
                                             {biomeEnemies.join(' · ')}
                                           </span>
                                         </div>
+
+                                        <CompactBossPotionStrip
+                                          dungeonId={dungeon.id}
+                                          selectedPots={selectedPots}
+                                          greaterOnly={greaterOnly}
+                                          onTogglePot={handleTogglePot}
+                                        />
                                       </div>
                                     </div>
 
@@ -1231,9 +1551,9 @@ export function DungeonsView({
                                 return (
                                   <div
                                     key={dungeon.id}
-                                    className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-[#131a2c]"
+                                    className="flex items-start justify-between gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-[#131a2c]"
                                   >
-                                    <div className="flex min-w-0 items-center gap-2.5">
+                                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
                                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#283252] bg-[#090b12] p-1">
                                         <img
                                           src={dungeon.sprite}
@@ -1243,7 +1563,7 @@ export function DungeonsView({
                                         />
                                       </div>
 
-                                      <div className="min-w-0">
+                                      <div className="min-w-0 flex-1 space-y-1">
                                         <div className="flex flex-wrap items-center gap-1.5">
                                           <span className="truncate font-display text-xs font-bold text-slate-100">
                                             {dungeon.name}
@@ -1264,16 +1584,22 @@ export function DungeonsView({
                                               </span>
                                             )}
                                         </div>
-                                        <div className="mt-0.5 text-[11px] leading-snug text-slate-400">
+                                        <div className="text-[11px] leading-snug text-slate-400">
                                           {sourceText}
                                         </div>
+                                        <CompactBossPotionStrip
+                                          dungeonId={dungeon.id}
+                                          selectedPots={selectedPots}
+                                          greaterOnly={greaterOnly}
+                                          onTogglePot={handleTogglePot}
+                                        />
                                       </div>
                                     </div>
 
                                     <button
                                       type="button"
                                       onClick={() => onOpenLootFinder(dungeon.lootFinderQuery)}
-                                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#283457] bg-[#090b12] px-2 py-1 font-display text-[11px] font-semibold text-cyan-200 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/15"
+                                      className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-md border border-[#283457] bg-[#090b12] px-2 py-1 font-display text-[11px] font-semibold text-cyan-200 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/15"
                                     >
                                       <span>Loot</span>
                                       <ArrowRight className="h-3 w-3" />
@@ -1300,22 +1626,32 @@ export function DungeonsView({
 interface DungeonCardProps {
   dungeon: DungeonEntry;
   selectedBiome: string | null;
+  selectedPots: BaseStatPot[];
+  greaterOnly: boolean;
   isSurvivalExpanded: boolean;
   onToggleSurvival: () => void;
   onToggleBiome: (biomeName: string) => void;
+  onTogglePot: (stat: BaseStatPot) => void;
   onOpenLootFinder: (dungeonQuery: string) => void;
 }
 
 function DungeonCard({
   dungeon,
   selectedBiome,
+  selectedPots,
+  greaterOnly,
   isSurvivalExpanded,
   onToggleSurvival,
   onToggleBiome,
+  onTogglePot,
   onOpenLootFinder,
 }: DungeonCardProps) {
   const hasExalt = Boolean(dungeon.exaltStats && dungeon.exaltStats.length > 0);
   const survival = getDungeonSurvival(dungeon.id);
+  const bossPotions = getDungeonBossPotions(dungeon.id);
+  const hasGuaranteedDrop = bossPotions.drops.some(
+    (drop) => drop.kind === 'guaranteed' && !drop.optional,
+  );
   const selectedLower = selectedBiome?.toLowerCase() ?? null;
 
   return (
@@ -1460,24 +1796,120 @@ function DungeonCard({
           </div>
         </div>
 
-        {/* Stat Potions Row */}
-        {dungeon.statPots && dungeon.statPots.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-0.5 font-mono-stat text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-              Pots:
+        {/* Boss Potion Drops (Rendered on EVERY Dungeon Card — 80/80) */}
+        <div className="space-y-1.5 rounded-xl border border-[#1d253d] bg-[#0b0e18]/80 px-3 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 font-mono-stat text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+              <FlaskConical className="h-3 w-3 text-cyan-400/85" />
+              <span>Boss Potion Drops</span>
             </span>
-            {dungeon.statPots.map((pot) => (
-              <span
-                key={pot}
-                className={`rounded border px-1.5 py-0.5 font-mono-stat text-[10px] font-bold tracking-wider ${getStatPotClass(
-                  pot,
-                )}`}
-              >
-                {pot}
+
+            {hasGuaranteedDrop && (
+              <span className="inline-flex items-center gap-1 font-mono-stat text-[10px] text-amber-300/85">
+                <span aria-hidden="true">★</span>
+                <span>= Guaranteed</span>
               </span>
-            ))}
+            )}
           </div>
-        )}
+
+          {bossPotions.drops.length > 0 ? (
+            <>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {bossPotions.drops.map((drop, idx) => {
+                  const meta = STAT_POTIONS_BY_CODE[drop.code];
+                  const kindLabel = getDropKindLabel(drop);
+                  const isMatched = isDropHighlighted(
+                    drop.code,
+                    selectedPots,
+                    greaterOnly,
+                  );
+                  const isGuaranteedMain =
+                    drop.kind === 'guaranteed' && !drop.optional;
+                  const isSofter =
+                    drop.kind === 'chance' || Boolean(drop.optional);
+
+                  return (
+                    <button
+                      key={`${drop.code}-${drop.boss}-${idx}`}
+                      type="button"
+                      onClick={() => onTogglePot(meta.baseStat)}
+                      title={`${meta.fullName} — ${kindLabel} (${drop.boss}). Click to filter by ${meta.name} potions.`}
+                      className={`inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 font-mono-stat text-[10px] font-bold tracking-wider transition-all hover:brightness-125 ${meta.chipClass} ${
+                        isMatched
+                          ? 'ring-1 ring-amber-300/80 brightness-110 shadow-sm'
+                          : isSofter
+                            ? 'opacity-90'
+                            : ''
+                      }`}
+                    >
+                      <img
+                        src={meta.sprite}
+                        alt={meta.fullName}
+                        loading="lazy"
+                        className="h-4 w-4 shrink-0 object-contain [image-rendering:pixelated]"
+                      />
+                      <span>{meta.shortLabel}</span>
+                      {isGuaranteedMain && (
+                        <span
+                          className="text-[9px] leading-none text-amber-300"
+                          aria-hidden="true"
+                        >
+                          ★
+                        </span>
+                      )}
+                      {drop.kind === 'pool' && (
+                        <span
+                          className="text-[10px] leading-none opacity-75"
+                          aria-hidden="true"
+                        >
+                          ~
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+
+                {bossPotions.mysteryStatPot && (
+                  <span
+                    title="Bosses can also drop Mystery Stat Pot (random SB stat potion)"
+                    className="inline-flex items-center gap-1 rounded-md border border-indigo-400/45 bg-indigo-500/15 px-2 py-0.5 font-mono-stat text-[10px] font-bold tracking-wide text-indigo-200"
+                  >
+                    <Sparkles className="h-2.5 w-2.5 text-purple-300" />
+                    <span>+ Mystery Pot</span>
+                  </span>
+                )}
+              </div>
+
+              {bossPotions.bossSummary && (
+                <p className="text-[11px] leading-snug text-slate-400">
+                  {bossPotions.bossSummary}
+                </p>
+              )}
+            </>
+          ) : bossPotions.mysteryStatPot ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                title="No direct named stat potion drops — bosses can drop Mystery Stat Pot (random SB stat potion)"
+                className="inline-flex items-center gap-1 rounded-md border border-indigo-400/45 bg-indigo-500/15 px-2 py-0.5 font-mono-stat text-[10px] font-bold tracking-wide text-indigo-200"
+              >
+                <Sparkles className="h-2.5 w-2.5 text-purple-300" />
+                <span>Mystery Stat Pot</span>
+              </span>
+              <span className="text-[11px] leading-snug text-slate-400">
+                {bossPotions.emptyNote ?? bossPotions.bossSummary}
+              </span>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center rounded-md border border-slate-600/40 bg-slate-500/10 px-2 py-0.5 font-mono-stat text-[10px] font-semibold tracking-wide text-slate-400">
+                No Boss Stat Potions
+              </span>
+              <span className="text-[11px] leading-snug text-slate-500">
+                {bossPotions.emptyNote ?? bossPotions.bossSummary}
+              </span>
+            </div>
+          )}
+        </div>
 
         {/* 2026 Farming Tip */}
         {dungeon.farmingTip && (
@@ -1681,6 +2113,139 @@ function DungeonCard({
   );
 }
 
+interface CompactBossPotionStripProps {
+  dungeonId: string;
+  selectedPots: BaseStatPot[];
+  greaterOnly: boolean;
+  onTogglePot: (stat: BaseStatPot) => void;
+  maxVisible?: number;
+}
+
+function CompactBossPotionStrip({
+  dungeonId,
+  selectedPots,
+  greaterOnly,
+  onTogglePot,
+  maxVisible = 6,
+}: CompactBossPotionStripProps) {
+  const bossPotions = getDungeonBossPotions(dungeonId);
+
+  if (bossPotions.drops.length === 0) {
+    if (bossPotions.mysteryStatPot) {
+      return (
+        <div className="flex flex-wrap items-center gap-1 pt-0.5">
+          <span
+            title={
+              bossPotions.emptyNote ??
+              bossPotions.bossSummary ??
+              'Bosses can drop Mystery Stat Pot'
+            }
+            className="inline-flex items-center gap-1 rounded border border-indigo-400/40 bg-indigo-500/12 px-1.5 py-0.5 font-mono-stat text-[10px] font-semibold text-indigo-200"
+          >
+            <Sparkles className="h-2.5 w-2.5 text-purple-300" />
+            <span>Mystery Pot</span>
+          </span>
+        </div>
+      );
+    }
+
+    return (
+      <div className="flex flex-wrap items-center gap-1 pt-0.5">
+        <span
+          title={
+            bossPotions.emptyNote ??
+            bossPotions.bossSummary ??
+            'No boss stat potion drops'
+          }
+          className="inline-flex items-center rounded border border-slate-600/35 bg-slate-500/10 px-1.5 py-0.5 font-mono-stat text-[10px] font-medium text-slate-400"
+        >
+          No Pots
+        </span>
+      </div>
+    );
+  }
+
+  const orderedDrops = sortDropsForCompactStrip(
+    bossPotions.drops,
+    selectedPots,
+    greaterOnly,
+  );
+  const visibleDrops = orderedDrops.slice(0, maxVisible);
+  const overflowDrops = orderedDrops.slice(maxVisible);
+
+  const overflowTooltip =
+    overflowDrops.length > 0
+      ? `+${overflowDrops.length} more boss drops: ${overflowDrops
+          .map((d) => STAT_POTIONS_BY_CODE[d.code].shortLabel)
+          .join(', ')}${bossPotions.mysteryStatPot ? ' + Mystery Stat Pot' : ''}${
+          bossPotions.bossSummary ? ` — ${bossPotions.bossSummary}` : ''
+        }`
+      : '';
+
+  return (
+    <div className="flex flex-wrap items-center gap-1 pt-0.5">
+      {visibleDrops.map((drop, idx) => {
+        const meta = STAT_POTIONS_BY_CODE[drop.code];
+        const kindLabel = getDropKindLabel(drop);
+        const isMatched = isDropHighlighted(drop.code, selectedPots, greaterOnly);
+        const isGuaranteedMain = drop.kind === 'guaranteed' && !drop.optional;
+        const isSofter = drop.kind === 'chance' || Boolean(drop.optional);
+
+        return (
+          <button
+            key={`${drop.code}-${idx}`}
+            type="button"
+            onClick={() => onTogglePot(meta.baseStat)}
+            title={`${meta.fullName} — ${kindLabel} (${drop.boss}). Click to filter by ${meta.name} potions.`}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded border px-1.5 py-0.5 font-mono-stat text-[10px] font-bold leading-none transition-all hover:brightness-125 ${meta.chipClass} ${
+              isMatched
+                ? 'ring-1 ring-amber-300/80 brightness-110 shadow-sm'
+                : isSofter
+                  ? 'opacity-85'
+                  : ''
+            }`}
+          >
+            <img
+              src={meta.sprite}
+              alt={meta.fullName}
+              loading="lazy"
+              className="h-4 w-4 shrink-0 object-contain [image-rendering:pixelated]"
+            />
+            <span>{meta.shortLabel}</span>
+            {isGuaranteedMain && (
+              <span
+                className="text-[9px] leading-none text-amber-300"
+                aria-hidden="true"
+              >
+                ★
+              </span>
+            )}
+          </button>
+        );
+      })}
+
+      {overflowDrops.length > 0 && (
+        <span
+          title={overflowTooltip}
+          className="inline-flex items-center rounded border border-[#2a3456] bg-[#090b12] px-1.5 py-0.5 font-mono-stat text-[10px] font-semibold text-slate-300"
+        >
+          +{overflowDrops.length}
+        </span>
+      )}
+
+      {bossPotions.mysteryStatPot && overflowDrops.length === 0 && (
+        <span
+          title="Bosses can also drop Mystery Stat Pot (random SB stat potion)"
+          className="inline-flex items-center gap-0.5 rounded border border-indigo-400/40 bg-indigo-500/12 px-1.5 py-0.5 font-mono-stat text-[10px] font-semibold text-indigo-200"
+        >
+          <Sparkles className="h-2.5 w-2.5 text-purple-300" />
+          <span>+Mystery</span>
+        </span>
+      )}
+    </div>
+  );
+}
+
 function EmptyResultsCard({ onReset }: { onReset: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-[#1f2740] bg-[#101421] px-6 py-14 text-center">
@@ -1690,7 +2255,8 @@ function EmptyResultsCard({ onReset }: { onReset: () => void }) {
       </h3>
       <p className="mt-1 max-w-md text-sm text-slate-400">
         Try clearing your search terms, switching categories back to{' '}
-        <span className="text-amber-300">All</span>, or clearing the active biome filter.
+        <span className="text-amber-300">All</span>, or clearing the active biome and stat potion
+        filters.
       </p>
       <button
         type="button"
