@@ -99,7 +99,15 @@ type CommandIcon =
   | { kind: 'biome'; tier: BiomeTier }
   | {
       kind: 'tool';
-      icon: 'sparkles' | 'calc' | 'paw' | 'egg' | 'rebuild' | 'trophy' | 'mechanics';
+      icon:
+        | 'sparkles'
+        | 'calc'
+        | 'paw'
+        | 'egg'
+        | 'rebuild'
+        | 'trophy'
+        | 'forge'
+        | 'mechanics';
     };
 
 interface IndexedCommand {
@@ -148,6 +156,7 @@ const QUICK_JUMP_IDS: readonly string[] = [
   'dungeon:oryxs-sanctuary',
   'st-set:phantom-archer-set',
   'tool:fresh-rebuild',
+  'tool:forge-blueprints',
   'tool:mechanics-cheat-sheet',
 ];
 
@@ -613,7 +622,7 @@ function buildSearchCorpus(): IndexedCommand[] {
         kindLabel: 'Forge',
         kindTone: 'violet',
         title: r.name,
-        subtitle: `${r.category}${r.slot ? ` · ${r.slot}` : ''}${reqText ? ` · ${reqText}` : ''}`,
+        subtitle: `Forge Tab · ${r.category}${r.slot ? ` · ${r.slot}` : ''}${reqText ? ` · ${reqText}` : ''}`,
         priorityWeight: r.inheritsRarity ? 71 : 65,
         icon: {
           kind: 'sprite',
@@ -629,7 +638,7 @@ function buildSearchCorpus(): IndexedCommand[] {
           r.category,
           r.slot ?? '',
           `${r.forgefire} ff forgefire`,
-          'forge recipe blacksmith craft ut',
+          'forge tab recipe blacksmith craft ut',
           r.inheritsRarity ? 'inherits slots rarity inheritance shiny' : '',
           r.blueprintSource ?? '',
           r.summary,
@@ -871,9 +880,36 @@ function buildSearchCorpus(): IndexedCommand[] {
       ],
     },
     {
+      id: 'tool:forge-blueprints',
+      title: `Forge Blueprints & Materials (${ALL_FORGE_RECIPES.length})`,
+      subtitle:
+        'Forge Tab · Search all blueprints, Forgefire costs, rarity-inheritance crafting & dungeon materials',
+      kindLabel: 'Forge',
+      kindTone: 'violet',
+      icon: 'forge',
+      badges: [{ text: 'Forge Tab', tone: 'violet' }],
+      action: { type: 'forge', query: '' },
+      keywords: [
+        'forge',
+        'forge tab',
+        'blacksmith',
+        'blueprints',
+        'blueprint',
+        'materials',
+        'recipes',
+        'forgefire',
+        'craft',
+        'crafting',
+        'rarity inheritance',
+        'inherits slots',
+        'shiny',
+        'ut',
+      ],
+    },
+    {
       id: 'tool:mechanics-cheat-sheet',
-      title: 'Mechanics Cheat Sheet & Forge Rules',
-      subtitle: 'Rarity-inheritance Forge rules, Neo Alien Overdrive, Sub-Weapons & Exalt routes',
+      title: 'Mechanics Cheat Sheet & Systems',
+      subtitle: 'Neo Alien Overdrive, Sub-Weapons, Hitbox, In-Combat & Exalt routes',
       kindLabel: 'Mechanics',
       kindTone: 'cyan',
       icon: 'mechanics',
@@ -882,13 +918,14 @@ function buildSearchCorpus(): IndexedCommand[] {
       keywords: [
         'mechanics',
         'cheat sheet',
-        'forge rules',
-        'rarity inheritance',
+        'systems',
         'neo alien',
         'overdrive',
         'sub weapons',
         'hitbox',
         'exaltation',
+        'damage formula',
+        'in combat',
       ],
     },
   ];
@@ -1084,6 +1121,11 @@ function CommandIconTile({ icon }: { icon: CommandIcon }) {
             return {
               box: 'border-amber-400/35 bg-amber-500/12 text-amber-300',
               el: <Trophy className="h-4 w-4" />,
+            };
+          case 'forge':
+            return {
+              box: 'border-violet-400/35 bg-violet-500/12 text-violet-300',
+              el: <Hammer className="h-4 w-4" />,
             };
           case 'mechanics':
             return {

@@ -9,6 +9,7 @@ export type AppTab =
   | 'st-sets'
   | 'pets'
   | 'enchants'
+  | 'forge'
   | 'mechanics'
   | 'meta';
 
@@ -160,8 +161,19 @@ export function parseUrlHash(hash: string): UrlRouteState | null {
       return route;
     }
 
+    case 'forge': {
+      const route: UrlRouteState = { tab: 'forge' };
+      if (query) route.query = query;
+      return route;
+    }
+
     case 'mechanics': {
       const section = readTrimmedParam(params, 'section');
+      if (section?.toLowerCase() === 'forge') {
+        const route: UrlRouteState = { tab: 'forge' };
+        if (query) route.query = query;
+        return route;
+      }
       const route: UrlRouteState = { tab: 'mechanics' };
       if (section) route.section = section;
       if (query) route.query = query;
@@ -222,6 +234,11 @@ export function buildUrlHash(state: UrlRouteState): string {
     case 'enchants': {
       if (query) params.set('q', query);
       return withQuery('#/enchants');
+    }
+
+    case 'forge': {
+      if (query) params.set('q', query);
+      return withQuery('#/forge');
     }
 
     case 'mechanics': {

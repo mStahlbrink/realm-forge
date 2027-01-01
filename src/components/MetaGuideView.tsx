@@ -1,19 +1,19 @@
-import { ArrowRight, Compass, Hammer, Package, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, Hammer, Package, Sparkles } from 'lucide-react';
 import type { MetaSection } from '../data/meta2026';
 import { SeasonalClassTierList } from './SeasonalClassTierList';
 
 export interface MetaGuideViewProps {
   sections?: MetaSection[];
   onSelectClass?: (classId: string) => void;
-  onNavigateTab?: (tab: 'enchants' | 'mechanics' | 'st-sets' | 'pets') => void;
+  onNavigateTab?: (tab: 'enchants' | 'forge' | 'mechanics' | 'st-sets' | 'pets') => void;
 }
 
 interface RelatedGuideCard {
-  tab: 'enchants' | 'mechanics' | 'st-sets';
+  tab: 'enchants' | 'forge' | 'mechanics' | 'st-sets';
   badge: string;
   title: string;
   description: string;
-  icon: 'enchants' | 'mechanics' | 'st-sets';
+  icon: 'enchants' | 'forge' | 'mechanics' | 'st-sets';
   border: string;
   badgeStyle: string;
   iconStyle: string;
@@ -36,11 +36,24 @@ const RELATED_GUIDE_CARDS: RelatedGuideCard[] = [
     arrowColor: 'text-purple-300',
   },
   {
-    tab: 'mechanics',
-    badge: 'Cheat Sheet & Blacksmith',
-    title: 'Mechanics Cheat Sheet & 283 Forge Recipes',
+    tab: 'forge',
+    badge: 'Blacksmith Hub',
+    title: 'Forge Blueprints & Materials (283)',
     description:
-      'Rarity-inheritance rules, Neo Alien Overdrive, Post-Hitbox sub-weapons, Exalt routes & live Forge index.',
+      'All 283 live client recipes, Rarity-Inheritance upgrades, Neo Alien Reactors, Kogbold cores & drop sources.',
+    icon: 'forge',
+    border: 'border-violet-400/25 hover:border-violet-400/60 hover:bg-violet-500/[0.06]',
+    badgeStyle: 'border-violet-400/40 bg-violet-500/15 text-violet-200',
+    iconStyle: 'border-violet-400/40 bg-violet-500/15 text-violet-300',
+    titleHover: 'group-hover:text-violet-200',
+    arrowColor: 'text-violet-300',
+  },
+  {
+    tab: 'mechanics',
+    badge: 'Season 29 Meta',
+    title: '2026 Mechanics Cheat Sheet',
+    description:
+      'Divine enchanting rules, Forge rarity-inheritance, Neo Wormholes, Post-Hitbox sub-weapons & Exalt routes.',
     icon: 'mechanics',
     border: 'border-amber-400/25 hover:border-amber-400/60 hover:bg-amber-500/[0.06]',
     badgeStyle: 'border-amber-400/40 bg-amber-500/15 text-amber-200',
@@ -67,8 +80,10 @@ function renderCardIcon(icon: RelatedGuideCard['icon']) {
   switch (icon) {
     case 'enchants':
       return <Sparkles className="h-4 w-4" />;
-    case 'mechanics':
+    case 'forge':
       return <Hammer className="h-4 w-4" />;
+    case 'mechanics':
+      return <BookOpen className="h-4 w-4" />;
     case 'st-sets':
       return <Package className="h-4 w-4" />;
   }
@@ -97,13 +112,13 @@ export function MetaGuideView({
                 Explore Related 2026 Guides
               </h2>
               <p className="text-xs text-slate-400">
-                Jump directly into dedicated Enchanting, Mechanics &amp; Forge, and ST Set tabs.
+                Jump directly into dedicated Enchanting, Forge, Mechanics, and ST Set tabs.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {RELATED_GUIDE_CARDS.map((card) => (
             <button
               key={card.tab}

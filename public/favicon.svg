@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151b2e" />
+      <stop offset="55%" stop-color="#0f1320" />
+      <stop offset="100%" stop-color="#090c15" />
+    </linearGradient>
+
+    <radialGradient id="hearthGlow" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38" />
+      <stop offset="55%" stop-color="#ea580c" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f1320" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="35%" stop-color="#fbbf24" />
+      <stop offset="72%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+
+    <linearGradient id="flameGrad" x1="0.45" y1="0" x2="0.55" y2="1">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="28%" stop-color="#fbbf24" />
+      <stop offset="68%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+
+    <linearGradient id="coreGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#fef9c3" />
+      <stop offset="75%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <linearGradient id="anvilGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="38%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <linearGradient id="anvilRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#fde047" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded obsidian badge with bold gold-amber border -->
+  <rect
+    x="2.5"
+    y="2.5"
+    width="59"
+    height="59"
+    rx="13.5"
+    fill="url(#bgGrad)"
+    stroke="url(#borderGrad)"
+    stroke-width="3.5"
+  />
+
+  <!-- Warm forge hearth radial glow + subtle inner bevel -->
+  <rect
+    x="5"
+    y="5"
+    width="54"
+    height="54"
+    rx="11"
+    fill="url(#hearthGlow)"
+    stroke="#fde68a"
+    stroke-opacity="0.12"
+    stroke-width="1"
+  />
+
+  <!-- Forged steel anvil silhouette -->
+  <path
+    d="M12.5 45.5 L50.5 45.5 L48.5 49.5 L41 49.5 L44.5 54.5 L19.5 54.5 L23 49.5 L17.5 49.5 C15 49 13.5 47.5 12.5 45.5 Z"
+    fill="url(#anvilGrad)"
+    stroke="#0b0f1c"
+    stroke-width="1"
+    stroke-linejoin="round"
+  />
+  <!-- Molten firelight highlight across anvil striking face -->
+  <path
+    d="M16 46 L49.5 46"
+    stroke="url(#anvilRim)"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+
+  <!-- Stylized bold Forge Flame -->
+  <path
+    d="M32 45 C21.5 45 16 38.5 16.5 30.5 C16.8 25.5 19.5 21.5 21.5 19.5 C21.2 22.8 22.8 25 24.5 25.8 C24.2 19.5 28.5 12.5 34.5 9.5 C33.5 14.5 36.2 18.2 40.5 22 C45.2 26 47.8 30.2 47.5 35 C47 41.2 41 45 32 45 Z"
+    fill="url(#flameGrad)"
+  />
+
+  <!-- Glowing golden-white flame core -->
+  <path
+    d="M32 43.2 C26.2 43.2 23.4 39.2 24 34.2 C24.4 30.5 27.2 27.2 31.8 23.2 C31.4 26.8 33.4 29 36 31.2 C38.8 33.5 40.4 35.8 39.8 38.6 C39 41.6 36.2 43.2 32 43.2 Z"
+    fill="url(#coreGrad)"
+  />
+
+  <!-- Glowing forge ember sparks -->
+  <circle cx="19" cy="14.5" r="1.7" fill="#fde047" opacity="0.9" />
+  <circle cx="46.5" cy="16.5" r="1.4" fill="#fbbf24" opacity="0.85" />
+</svg>

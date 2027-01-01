@@ -1,25 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Award,
   BookOpen,
   Flame,
   Hammer,
-  Layers,
   Orbit,
   Sparkles,
   Swords,
 } from 'lucide-react';
 import { ALL_FORGE_RECIPES } from '../data/forgeRecipes';
 import type { MetaSection } from '../data/meta2026';
-import { ForgeGuideSection } from './ForgeGuideSection';
 
 export interface MechanicsViewProps {
   sections: MetaSection[];
-  initialSubView?: 'all' | 'cheatsheet' | 'forge';
-  initialForgeQuery?: string;
+  onOpenForge?: () => void;
 }
-
-type MechanicsSubView = 'all' | 'cheatsheet' | 'forge';
 
 interface AccentTheme {
   topStripe: string;
@@ -96,25 +91,8 @@ function renderSectionIcon(sectionId: string) {
   }
 }
 
-export function MechanicsView({
-  sections,
-  initialSubView = 'all',
-  initialForgeQuery,
-}: MechanicsViewProps) {
-  const [subView, setSubView] = useState<MechanicsSubView>(() =>
-    initialForgeQuery?.trim() ? 'forge' : initialSubView,
-  );
+export function MechanicsView({ sections, onOpenForge }: MechanicsViewProps) {
   const [activeSectionId, setActiveSectionId] = useState<string>('ALL');
-
-  useEffect(() => {
-    setSubView(initialSubView);
-  }, [initialSubView]);
-
-  useEffect(() => {
-    if (initialForgeQuery?.trim()) {
-      setSubView('forge');
-    }
-  }, [initialForgeQuery]);
 
   const visibleSections =
     activeSectionId === 'ALL'
@@ -124,244 +102,167 @@ export function MechanicsView({
   const totalRules = sections.reduce((acc, s) => acc + s.bullets.length, 0);
   const totalForgeRecipes = ALL_FORGE_RECIPES.length;
 
-  const showCheatSheet = subView === 'all' || subView === 'cheatsheet';
-  const showForge = subView === 'all' || subView === 'forge';
-
   return (
     <div className="space-y-6">
-      {/* Top Sub-View Switcher Bar */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#1f2740] bg-[#101421] px-5 py-4 shadow-xl shadow-black/40 sm:px-6">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 via-violet-500/75 to-cyan-400/70" />
+      {/* 2026 RotMG Exalt Mechanics Cheat Sheet Header + Section Filter Bar */}
+      <section className="relative overflow-hidden rounded-2xl border border-[#1f2740] bg-[#101421] px-5 py-5 shadow-xl shadow-black/40 sm:px-6">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 via-purple-400/75 to-cyan-400/70" />
 
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-2.5 py-0.5 font-mono-stat text-[10px] font-bold uppercase tracking-wider text-amber-200">
-                Mechanics &amp; Blacksmith Hub
-              </span>
-              <span className="font-mono-stat text-[11px] text-slate-400">
-                <strong className="text-slate-200">{sections.length}</strong> Core Guides ·{' '}
-                <strong className="text-amber-300">{totalRules}</strong> Rules ·{' '}
-                <strong className="text-violet-300">{totalForgeRecipes}</strong> Forge Recipes
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/40 bg-amber-500/15 text-amber-300">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <h2 className="font-display text-xl font-bold tracking-wide text-slate-100 sm:text-2xl">
+                2026 RotMG Exalt Mechanics Cheat Sheet
+              </h2>
+              <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-2.5 py-0.5 font-mono-stat text-[11px] font-bold uppercase tracking-wider text-amber-200">
+                Season 29 Meta
               </span>
             </div>
+            <p className="mt-1.5 max-w-3xl text-sm text-slate-400">
+              Fast reference for Divine 4-Slot enchanting, Forge rarity-inheritance crafts,
+              Commander Calbrik &amp; Neo Wormholes, Post-Hitbox sub-weapons, and standardized
+              Exaltation routes.
+            </p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Mechanics view filter"
-            className="flex flex-wrap items-center gap-2"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={subView === 'all'}
-              onClick={() => setSubView('all')}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-display text-xs font-semibold tracking-wide transition-all ${
-                subView === 'all'
-                  ? 'border-amber-400/60 bg-gradient-to-r from-amber-500/20 to-violet-500/20 text-amber-100 shadow-[0_0_14px_rgba(251,191,36,0.14)]'
-                  : 'border-[#232c47] bg-[#0b0e18] text-slate-300 hover:border-[#37456d] hover:text-slate-100'
-              }`}
-            >
-              <Layers className="h-3.5 w-3.5 text-amber-300" />
-              <span>All Mechanics &amp; Forge</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={subView === 'cheatsheet'}
-              onClick={() => setSubView('cheatsheet')}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-display text-xs font-semibold tracking-wide transition-all ${
-                subView === 'cheatsheet'
-                  ? 'border-amber-400/65 bg-amber-500/18 text-amber-100 shadow-[0_0_12px_rgba(251,191,36,0.16)]'
-                  : 'border-[#232c47] bg-[#0b0e18] text-slate-300 hover:border-amber-400/40 hover:text-slate-100'
-              }`}
-            >
-              <BookOpen className="h-3.5 w-3.5 text-amber-300" />
-              <span>
-                Mechanics Cheat Sheet{' '}
-                <span className="font-mono-stat text-[11px] opacity-85">
-                  ({sections.length})
-                </span>
-              </span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={subView === 'forge'}
-              onClick={() => setSubView('forge')}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-display text-xs font-semibold tracking-wide transition-all ${
-                subView === 'forge'
-                  ? 'border-violet-400/65 bg-violet-500/20 text-violet-100 shadow-[0_0_12px_rgba(167,139,250,0.18)]'
-                  : 'border-[#232c47] bg-[#0b0e18] text-slate-300 hover:border-violet-400/40 hover:text-slate-100'
-              }`}
-            >
-              <Hammer className="h-3.5 w-3.5 text-violet-300" />
-              <span>
-                Forge Blueprints{' '}
-                <span className="font-mono-stat text-[11px] opacity-85">
-                  ({totalForgeRecipes})
-                </span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 2026 RotMG Exalt Mechanics Cheat Sheet */}
-      {showCheatSheet && (
-        <div className="space-y-6">
-          {/* Cheat Sheet Header + Section Filter Bar */}
-          <section className="overflow-hidden rounded-2xl border border-[#1f2740] bg-[#101421] px-5 py-5 shadow-xl shadow-black/40 sm:px-6">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/40 bg-amber-500/15 text-amber-300">
-                    <BookOpen className="h-5 w-5" />
-                  </div>
-                  <h2 className="font-display text-xl font-bold tracking-wide text-slate-100 sm:text-2xl">
-                    2026 RotMG Exalt Mechanics Cheat Sheet
-                  </h2>
-                  <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-2.5 py-0.5 font-mono-stat text-[11px] font-bold uppercase tracking-wider text-amber-200">
-                    Season 29 Meta
-                  </span>
-                </div>
-                <p className="mt-1.5 max-w-3xl text-sm text-slate-400">
-                  Fast reference for Divine 4-Slot enchanting, Forge rarity-inheritance crafts,
-                  Commander Calbrik &amp; Neo Wormholes, Post-Hitbox sub-weapons, and standardized
-                  Exaltation routes.
-                </p>
-              </div>
-
-              <div className="font-mono-stat text-xs text-slate-400">
-                <span className="font-bold text-slate-200">{sections.length}</span> Core Guides ·{' '}
-                <span className="font-bold text-amber-300">{totalRules}</span> Rules
-              </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="font-mono-stat text-xs text-slate-400">
+              <span className="font-bold text-slate-200">{sections.length}</span> Core Guides ·{' '}
+              <span className="font-bold text-amber-300">{totalRules}</span> Rules
             </div>
 
-            {/* Filter Pills */}
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#1c233b] pt-4">
+            {onOpenForge && (
               <button
                 type="button"
-                onClick={() => setActiveSectionId('ALL')}
-                className={`rounded-lg border px-3 py-1.5 font-display text-xs font-semibold tracking-wide transition-all ${
-                  activeSectionId === 'ALL'
-                    ? 'border-amber-400/60 bg-amber-500/15 text-amber-100'
+                onClick={onOpenForge}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-violet-400/50 bg-violet-500/15 px-3.5 py-2 font-display text-xs font-bold tracking-wide text-violet-100 shadow-sm shadow-violet-950/40 transition-all hover:border-violet-300/70 hover:bg-violet-500/25 hover:text-white"
+              >
+                <Hammer className="h-3.5 w-3.5 shrink-0 text-violet-300" />
+                <span>Open {totalForgeRecipes} Forge Recipes →</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Filter Pills */}
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#1c233b] pt-4">
+          <button
+            type="button"
+            onClick={() => setActiveSectionId('ALL')}
+            className={`rounded-lg border px-3 py-1.5 font-display text-xs font-semibold tracking-wide transition-all ${
+              activeSectionId === 'ALL'
+                ? 'border-amber-400/60 bg-amber-500/15 text-amber-100'
+                : 'border-[#232c47] bg-[#0b0e18] text-slate-300 hover:border-[#37456d] hover:text-slate-100'
+            }`}
+          >
+            All Mechanics ({sections.length})
+          </button>
+
+          {sections.map((section) => {
+            const theme = ACCENT_THEMES[section.accent] ?? ACCENT_THEMES.amber;
+            const isSelected = activeSectionId === section.id;
+
+            return (
+              <button
+                key={section.id}
+                type="button"
+                onClick={() =>
+                  setActiveSectionId((prev) => (prev === section.id ? 'ALL' : section.id))
+                }
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-display text-xs font-semibold tracking-wide transition-all ${
+                  isSelected
+                    ? theme.pillActive
                     : 'border-[#232c47] bg-[#0b0e18] text-slate-300 hover:border-[#37456d] hover:text-slate-100'
                 }`}
               >
-                All Mechanics ({sections.length})
+                <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
+                <span>{section.badge}</span>
               </button>
-
-              {sections.map((section) => {
-                const theme = ACCENT_THEMES[section.accent] ?? ACCENT_THEMES.amber;
-                const isSelected = activeSectionId === section.id;
-
-                return (
-                  <button
-                    key={section.id}
-                    type="button"
-                    onClick={() =>
-                      setActiveSectionId((prev) => (prev === section.id ? 'ALL' : section.id))
-                    }
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-display text-xs font-semibold tracking-wide transition-all ${
-                      isSelected
-                        ? theme.pillActive
-                        : 'border-[#232c47] bg-[#0b0e18] text-slate-300 hover:border-[#37456d] hover:text-slate-100'
-                    }`}
-                  >
-                    <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
-                    <span>{section.badge}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Mechanics Sections */}
-          <div className="space-y-5">
-            {visibleSections.map((section) => {
-              const theme = ACCENT_THEMES[section.accent] ?? ACCENT_THEMES.amber;
-
-              return (
-                <section
-                  key={section.id}
-                  className="relative overflow-hidden rounded-2xl border border-[#1f2740] bg-[#101421] shadow-xl shadow-black/35"
-                >
-                  {/* Colored Top Accent Stripe */}
-                  <div
-                    className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.topStripe}`}
-                  />
-
-                  {/* Section Header */}
-                  <div className="border-b border-[#1c233a] bg-[#121728]/80 px-5 py-4 sm:px-6">
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="flex items-start gap-3">
-                        <div
-                          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${theme.iconBox}`}
-                        >
-                          {renderSectionIcon(section.id)}
-                        </div>
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span
-                              className={`rounded border px-2 py-0.5 font-mono-stat text-[10px] font-bold uppercase tracking-widest ${theme.badge}`}
-                            >
-                              {section.badge}
-                            </span>
-                            <span className="font-mono-stat text-[11px] text-slate-500">
-                              {section.bullets.length} Key Points
-                            </span>
-                          </div>
-                          <h3 className="mt-1 font-display text-lg font-bold tracking-wide text-slate-100 sm:text-xl">
-                            {section.title}
-                          </h3>
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                      {section.summary}
-                    </p>
-                  </div>
-
-                  {/* Bullet Cards Grid */}
-                  <div className="bg-vault-grid p-5 sm:p-6">
-                    <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-                      {section.bullets.map((bullet, idx) => (
-                        <div
-                          key={`${section.id}-bullet-${idx}`}
-                          className={`flex flex-col rounded-xl border border-[#1f2740] bg-[#0b0e18] p-4 transition-colors ${theme.bulletHover}`}
-                        >
-                          <div className="flex items-start gap-2.5">
-                            <span
-                              className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${theme.dot}`}
-                              aria-hidden="true"
-                            />
-                            <h4
-                              className={`font-display text-sm font-bold leading-snug ${theme.labelText}`}
-                            >
-                              {bullet.label}
-                            </h4>
-                          </div>
-                          <p className="mt-2 pl-4.5 text-xs leading-relaxed text-slate-300">
-                            {bullet.detail}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              );
-            })}
-          </div>
+            );
+          })}
         </div>
-      )}
+      </section>
 
-      {/* 2026 Forge Blueprint & Material Guide */}
-      {showForge && <ForgeGuideSection initialQuery={initialForgeQuery} />}
+      {/* Mechanics Sections */}
+      <div className="space-y-5">
+        {visibleSections.map((section) => {
+          const theme = ACCENT_THEMES[section.accent] ?? ACCENT_THEMES.amber;
+
+          return (
+            <section
+              key={section.id}
+              className="relative overflow-hidden rounded-2xl border border-[#1f2740] bg-[#101421] shadow-xl shadow-black/35"
+            >
+              {/* Colored Top Accent Stripe */}
+              <div
+                className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.topStripe}`}
+              />
+
+              {/* Section Header */}
+              <div className="border-b border-[#1c233a] bg-[#121728]/80 px-5 py-4 sm:px-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <div
+                      className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${theme.iconBox}`}
+                    >
+                      {renderSectionIcon(section.id)}
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`rounded border px-2 py-0.5 font-mono-stat text-[10px] font-bold uppercase tracking-widest ${theme.badge}`}
+                        >
+                          {section.badge}
+                        </span>
+                        <span className="font-mono-stat text-[11px] text-slate-500">
+                          {section.bullets.length} Key Points
+                        </span>
+                      </div>
+                      <h3 className="mt-1 font-display text-lg font-bold tracking-wide text-slate-100 sm:text-xl">
+                        {section.title}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  {section.summary}
+                </p>
+              </div>
+
+              {/* Bullet Cards Grid */}
+              <div className="bg-vault-grid p-5 sm:p-6">
+                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                  {section.bullets.map((bullet, idx) => (
+                    <div
+                      key={`${section.id}-bullet-${idx}`}
+                      className={`flex flex-col rounded-xl border border-[#1f2740] bg-[#0b0e18] p-4 transition-colors ${theme.bulletHover}`}
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <span
+                          className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${theme.dot}`}
+                          aria-hidden="true"
+                        />
+                        <h4
+                          className={`font-display text-sm font-bold leading-snug ${theme.labelText}`}
+                        >
+                          {bullet.label}
+                        </h4>
+                      </div>
+                      <p className="mt-2 pl-4.5 text-xs leading-relaxed text-slate-300">
+                        {bullet.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

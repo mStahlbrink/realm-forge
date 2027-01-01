@@ -14,6 +14,7 @@ import {
   Compass,
   Filter,
   Flame,
+  Hammer,
   Layers,
   Map,
   Menu,
@@ -64,6 +65,9 @@ const PetsView = lazy(() =>
 const EnchantsView = lazy(() =>
   import('./components/EnchantsView').then((m) => ({ default: m.EnchantsView })),
 );
+const ForgeView = lazy(() =>
+  import('./components/ForgeView').then((m) => ({ default: m.ForgeView })),
+);
 const MechanicsView = lazy(() =>
   import('./components/MechanicsView').then((m) => ({ default: m.MechanicsView })),
 );
@@ -80,8 +84,6 @@ const GlobalCommandPalette = lazy(() =>
     default: m.GlobalCommandPalette,
   })),
 );
-
-type MechanicsSubView = 'all' | 'cheatsheet' | 'forge';
 
 interface NavTabConfig {
   id: AppTab;
@@ -134,6 +136,13 @@ const NAV_TABS: readonly NavTabConfig[] = [
       'bg-yellow-500/20 text-yellow-200 border border-yellow-400/45 shadow-sm shadow-yellow-500/10',
   },
   {
+    id: 'forge',
+    label: 'Forge',
+    Icon: Hammer,
+    activeClass:
+      'bg-violet-500/20 text-violet-200 border border-violet-500/40 shadow-sm shadow-violet-500/10',
+  },
+  {
     id: 'mechanics',
     label: 'Mechanics',
     Icon: BookOpen,
@@ -166,13 +175,6 @@ const PRIORITY_FILTERS: Array<'All' | PriorityTag> = [
   'BUDGET',
   'AVOID',
 ];
-
-function normalizeMechanicsSubView(section?: string): MechanicsSubView {
-  if (section === 'cheatsheet' || section === 'forge' || section === 'all') {
-    return section;
-  }
-  return 'all';
-}
 
 function TabLoadingFallback() {
   return (
@@ -239,15 +241,8 @@ export default function App() {
   const [enchantsQuery, setEnchantsQuery] = useState<string>(() =>
     initialRoute?.tab === 'enchants' ? (initialRoute.query ?? '') : '',
   );
-  const [mechanicsSubView, setMechanicsSubView] = useState<MechanicsSubView>(
-    () => {
-      if (initialRoute?.tab !== 'mechanics') return 'all';
-      if (initialRoute.query && !initialRoute.section) return 'forge';
-      return normalizeMechanicsSubView(initialRoute.section);
-    },
-  );
   const [forgeQuery, setForgeQuery] = useState<string>(() =>
-    initialRoute?.tab === 'mechanics' ? (initialRoute.query ?? '') : '',
+    initialRoute?.tab === 'forge' ? (initialRoute.query ?? '') : '',
   );
   const [jumpNonce, setJumpNonce] = useState(0);
 
@@ -305,12 +300,13 @@ export default function App() {
           tab: 'enchants',
           query: enchantsQuery || undefined,
         };
-      case 'mechanics':
+      case 'forge':
         return {
-          tab: 'mechanics',
-          section: mechanicsSubView === 'all' ? undefined : mechanicsSubView,
+          tab: 'forge',
           query: forgeQuery || undefined,
         };
+      case 'mechanics':
+        return { tab: 'mechanics' };
       case 'meta':
         return { tab: 'meta' };
     }
@@ -324,7 +320,6 @@ export default function App() {
     dungeonQuery,
     stSetsQuery,
     enchantsQuery,
-    mechanicsSubView,
     forgeQuery,
   ]);
 
@@ -417,21 +412,18 @@ export default function App() {
         });
         break;
       }
-      case 'mechanics': {
-        const nextSubView: MechanicsSubView =
-          route.query && !route.section
-            ? 'forge'
-            : normalizeMechanicsSubView(route.section);
+      case 'forge': {
         const q = route.query ?? '';
-        setMechanicsSubView(nextSubView);
         setForgeQuery(q);
         listenerExpectedHashRef.current = buildUrlHash({
-          tab: 'mechanics',
-          section: nextSubView === 'all' ? undefined : nextSubView,
+          tab: 'forge',
           query: q || undefined,
         });
         break;
       }
+      case 'mechanics':
+        listenerExpectedHashRef.current = buildUrlHash({ tab: 'mechanics' });
+        break;
       case 'pets':
         listenerExpectedHashRef.current = buildUrlHash({ tab: 'pets' });
         break;
@@ -512,10 +504,9 @@ export default function App() {
     [setActiveStage],
   );
 
-  const handleMetaNavigateTab = useCallback(
-    (tab: 'enchants' | 'mechanics' | 'st-sets' | 'pets') => {
-      if (tab === 'mechanics') {
-        setMechanicsSubView('all');
+  const navigateToTab = useCallback(
+    (tab: 'enchants' | 'forge' | 'mechanics' | 'st-sets' | 'pets') => {
+      if (tab === 'forge') {
         setForgeQuery('');
       }
       setActiveTab(tab);
@@ -561,15 +552,12 @@ export default function App() {
         break;
       case 'forge':
         setForgeQuery(action.query);
-        setMechanicsSubView('forge');
-        setActiveTab('mechanics');
+        setActiveTab('forge');
         break;
       case 'pets':
         setActiveTab('pets');
         break;
       case 'mechanics':
-        setMechanicsSubView('all');
-        setForgeQuery('');
         setActiveTab('mechanics');
         break;
       case 'meta':
@@ -655,7 +643,7 @@ export default function App() {
           </button>
         </div>
 
-        {/* Row 2: Crisp Full-Label 8-Tab Navigation Bar */}
+        {/* Row 2: Crisp Full-Label 9-Tab Navigation Bar */}
         <div className="border-t border-[#171e34] bg-[#090c14]/90 px-4 py-1.5 lg:px-6">
           <nav
             aria-label="Primary navigation"
@@ -669,7 +657,7 @@ export default function App() {
                   type="button"
                   onClick={() => setActiveTab(id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all ${
                     isActive
                       ? activeClass
                       : 'text-slate-400 hover:text-slate-200 hover:bg-[#111728]/80 border border-transparent'
@@ -1003,19 +991,27 @@ export default function App() {
                   />
                 )}
 
+                {activeTab === 'forge' && (
+                  <ForgeView
+                    key={`forge-${jumpNonce}`}
+                    initialQuery={forgeQuery}
+                  />
+                )}
+
                 {activeTab === 'mechanics' && (
                   <MechanicsView
-                    key={`mechanics-${jumpNonce}`}
                     sections={META_2026_SECTIONS}
-                    initialSubView={mechanicsSubView}
-                    initialForgeQuery={forgeQuery || undefined}
+                    onOpenForge={() => {
+                      setForgeQuery('');
+                      setActiveTab('forge');
+                    }}
                   />
                 )}
 
                 {activeTab === 'meta' && (
                   <MetaGuideView
                     onSelectClass={handleSelectClass}
-                    onNavigateTab={handleMetaNavigateTab}
+                    onNavigateTab={(tab) => navigateToTab(tab)}
                   />
                 )}
               </Suspense>
