@@ -10,6 +10,7 @@ import {
 import { createPortal } from 'react-dom';
 import {
   ArrowRight,
+  Award,
   BookOpen,
   Calculator,
   Compass,
@@ -34,6 +35,7 @@ import {
   type BiomeTier,
 } from '../data/dungeons';
 import { ALL_FORGE_RECIPES } from '../data/forgeRecipes';
+import { FAME_DUNGEON_COLLECTIONS } from '../data/fameQuests';
 import { ITEM_TOOLTIPS } from '../data/itemTooltips';
 import { resolveItemSprites } from '../data/spriteMap';
 import { ALL_ST_SETS, type StSetVerdict } from '../data/stSets';
@@ -49,6 +51,7 @@ export type CommandJumpAction =
   | { type: 'enchant'; query: string }
   | { type: 'forge'; query: string }
   | { type: 'pets' }
+  | { type: 'fame-quests'; query: string }
   | { type: 'mechanics' }
   | { type: 'meta' };
 
@@ -107,7 +110,8 @@ type CommandIcon =
         | 'rebuild'
         | 'trophy'
         | 'forge'
-        | 'mechanics';
+        | 'mechanics'
+        | 'award';
     };
 
 interface IndexedCommand {
@@ -151,6 +155,7 @@ const QUICK_JUMP_IDS: readonly string[] = [
   'forge:amulet of restoration',
   'chase-enchant:flurry-of-blows',
   'tool:pet-calculator',
+  'tool:fame-quests',
   'tool:2026-tier-list',
   'class:druid',
   'dungeon:oryxs-sanctuary',
@@ -364,6 +369,43 @@ function makeIndexedCommand(
     searchBlob,
     searchBlobPadded: ` ${searchBlob} `,
   };
+}
+
+interface CollectionDungeonLike {
+  name?: string;
+  dungeonName?: string;
+  dungeon?: string;
+  label?: string;
+  dungeonId?: string;
+  id?: string;
+}
+
+function getCollectionDungeonNames(collection: {
+  name: string;
+  dungeons?: ReadonlyArray<string | CollectionDungeonLike>;
+  requiredDungeons?: ReadonlyArray<string | CollectionDungeonLike>;
+  dungeonNames?: ReadonlyArray<string>;
+  dungeonIds?: ReadonlyArray<string>;
+}): string[] {
+  const raw =
+    collection.dungeons ??
+    collection.requiredDungeons ??
+    collection.dungeonNames ??
+    collection.dungeonIds ??
+    [];
+  return raw
+    .map((entry) =>
+      typeof entry === 'string'
+        ? entry
+        : (entry.name ??
+            entry.dungeonName ??
+            entry.dungeon ??
+            entry.label ??
+            entry.dungeonId ??
+            entry.id ??
+            ''),
+    )
+    .filter(Boolean);
 }
 
 function buildSearchCorpus(): IndexedCommand[] {
@@ -907,6 +949,34 @@ function buildSearchCorpus(): IndexedCommand[] {
       ],
     },
     {
+      id: 'tool:fame-quests',
+      title: `Fame Quests & Death Fame Calculator (${FAME_DUNGEON_COLLECTIONS.length} Collections)`,
+      subtitle:
+        'All 13 Dungeon Collection Fame Bonuses (Tunnel Rat → Hero of the Nexus) & live Death Fame Calculator',
+      kindLabel: 'Fame',
+      kindTone: 'rose',
+      icon: 'award',
+      badges: [{ text: 'Fame Quests', tone: 'rose' }],
+      action: { type: 'fame-quests', query: '' },
+      keywords: [
+        'fame',
+        'fame quest',
+        'fame quests',
+        'death fame',
+        'fame bonus',
+        'fame bonuses',
+        'fame calculator',
+        'death fame calculator',
+        'dungeon collections',
+        'tunnel rat',
+        'hero of the nexus',
+        'farther out',
+        'enemy of the court',
+        'base fame',
+        'white star',
+      ],
+    },
+    {
       id: 'tool:mechanics-cheat-sheet',
       title: 'Mechanics Cheat Sheet & Systems',
       subtitle: 'Neo Alien Overdrive, Sub-Weapons, Hitbox, In-Combat & Exalt routes',
@@ -944,6 +1014,46 @@ function buildSearchCorpus(): IndexedCommand[] {
         badges: tool.badges,
         action: tool.action,
         searchParts: [tool.title, tool.subtitle, ...tool.keywords],
+      }),
+    );
+  }
+
+  // 10. All 13 Fame Quest Dungeon Collections
+  for (const collection of FAME_DUNGEON_COLLECTIONS) {
+    const dungeonNames = getCollectionDungeonNames(collection);
+    const dungeonCount = dungeonNames.length;
+    const flatLabel = `+${collection.flatFame.toLocaleString()}`;
+    const pctLabel = `+${collection.percentBaseFame}%`;
+
+    entries.push(
+      makeIndexedCommand({
+        id: `fame-collection:${collection.id}`,
+        category: 'Pets & Tools',
+        kindLabel: 'Fame Quest',
+        kindTone: 'rose',
+        title: collection.name,
+        subtitle: `${flatLabel} flat · ${pctLabel} Base Fame · ${dungeonCount} ${dungeonCount === 1 ? 'dungeon' : 'dungeons'}`,
+        priorityWeight: 79,
+        icon: { kind: 'tool', icon: 'award' },
+        badges: [
+          { text: `${flatLabel} Flat`, tone: 'rose' },
+          { text: `${pctLabel} Base`, tone: 'amber' },
+        ],
+        action: { type: 'fame-quests', query: collection.name },
+        searchParts: [
+          collection.name,
+          collection.id.replace(/-/g, ' '),
+          'fame',
+          'fame quest',
+          'fame quests',
+          'death fame',
+          'fame bonus',
+          'fame bonuses',
+          'dungeon collection',
+          'dungeon collections',
+          'base fame',
+          ...dungeonNames,
+        ],
       }),
     );
   }
@@ -1131,6 +1241,11 @@ function CommandIconTile({ icon }: { icon: CommandIcon }) {
             return {
               box: 'border-cyan-400/35 bg-cyan-500/12 text-cyan-300',
               el: <BookOpen className="h-4 w-4" />,
+            };
+          case 'award':
+            return {
+              box: 'border-rose-400/35 bg-rose-500/12 text-rose-300',
+              el: <Award className="h-4 w-4" />,
             };
         }
       })();
@@ -1427,7 +1542,7 @@ export function GlobalCommandPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 19 classes, 653 items, 80 dungeons, 21 biomes, 82 ST sets, 283 Forge recipes, Enchants & Pets..."
+            placeholder="Search 19 classes, 653 items, 80 dungeons, 21 biomes, 82 ST sets, 283 Forge recipes, Fame Quests, Enchants & Pets..."
             role="combobox"
             aria-expanded="true"
             aria-controls="gcp-results-listbox"
@@ -1538,7 +1653,7 @@ export function GlobalCommandPalette({
               </p>
               <p className="mt-1 max-w-sm text-xs text-slate-400">
                 Try searching a class (Archer, Druid), dungeon shorthand (O3, MV, Spec Pen),
-                biome (Dead Church), Forge item, ST set, Tarot Card, or Pet tool.
+                biome (Dead Church), Fame Quest (Tunnel Rat), Forge item, ST set, Tarot Card, or Pet tool.
               </p>
               {activeCategory !== 'All' && (
                 <button

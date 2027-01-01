@@ -8,6 +8,7 @@ export type AppTab =
   | 'loot'
   | 'st-sets'
   | 'pets'
+  | 'fame-quests'
   | 'enchants'
   | 'forge'
   | 'mechanics'
@@ -155,6 +156,13 @@ export function parseUrlHash(hash: string): UrlRouteState | null {
     case 'pets':
       return { tab: 'pets' };
 
+    case 'fame-quests':
+    case 'fame': {
+      const route: UrlRouteState = { tab: 'fame-quests' };
+      if (query) route.query = query;
+      return route;
+    }
+
     case 'enchants': {
       const route: UrlRouteState = { tab: 'enchants' };
       if (query) route.query = query;
@@ -230,6 +238,11 @@ export function buildUrlHash(state: UrlRouteState): string {
 
     case 'pets':
       return '#/pets';
+
+    case 'fame-quests': {
+      if (query) params.set('q', query);
+      return withQuery('#/fame-quests');
+    }
 
     case 'enchants': {
       if (query) params.set('q', query);

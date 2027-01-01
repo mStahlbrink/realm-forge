@@ -46,6 +46,9 @@ function getManualChunk(id: string): string | undefined {
   if (/\/src\/data\/petsGuide(?:\.[tj]sx?)?$/.test(normalized)) {
     return 'data-pets';
   }
+  if (/\/src\/data\/fameQuests(?:\/.*|\.[tj]sx?)?$/.test(normalized)) {
+    return 'data-fame';
+  }
   if (normalized.includes('/src/data/classes/')) {
     return 'data-classes';
   }

@@ -1,19 +1,29 @@
-import { ArrowRight, BookOpen, Compass, Hammer, Package, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Compass,
+  Hammer,
+  Package,
+  Sparkles,
+} from 'lucide-react';
 import type { MetaSection } from '../data/meta2026';
 import { SeasonalClassTierList } from './SeasonalClassTierList';
 
 export interface MetaGuideViewProps {
   sections?: MetaSection[];
   onSelectClass?: (classId: string) => void;
-  onNavigateTab?: (tab: 'enchants' | 'forge' | 'mechanics' | 'st-sets' | 'pets') => void;
+  onNavigateTab?: (
+    tab: 'enchants' | 'forge' | 'mechanics' | 'st-sets' | 'pets' | 'fame-quests',
+  ) => void;
 }
 
 interface RelatedGuideCard {
-  tab: 'enchants' | 'forge' | 'mechanics' | 'st-sets';
+  tab: 'enchants' | 'forge' | 'mechanics' | 'st-sets' | 'fame-quests';
   badge: string;
   title: string;
   description: string;
-  icon: 'enchants' | 'forge' | 'mechanics' | 'st-sets';
+  icon: 'enchants' | 'forge' | 'mechanics' | 'st-sets' | 'fame-quests';
   border: string;
   badgeStyle: string;
   iconStyle: string;
@@ -74,6 +84,19 @@ const RELATED_GUIDE_CARDS: RelatedGuideCard[] = [
     titleHover: 'group-hover:text-orange-200',
     arrowColor: 'text-orange-300',
   },
+  {
+    tab: 'fame-quests',
+    badge: 'Death Fame',
+    title: 'Fame Quests & Death Fame (13 Collections)',
+    description:
+      'All 13 Dungeon Collection bonuses, Tunnel Rat to Hero of the Nexus routes, and live Death Fame Calculator.',
+    icon: 'fame-quests',
+    border: 'border-rose-400/25 hover:border-rose-400/60 hover:bg-rose-500/[0.06]',
+    badgeStyle: 'border-rose-400/40 bg-rose-500/15 text-rose-200',
+    iconStyle: 'border-rose-400/40 bg-rose-500/15 text-rose-300',
+    titleHover: 'group-hover:text-rose-200',
+    arrowColor: 'text-rose-300',
+  },
 ];
 
 function renderCardIcon(icon: RelatedGuideCard['icon']) {
@@ -86,6 +109,8 @@ function renderCardIcon(icon: RelatedGuideCard['icon']) {
       return <BookOpen className="h-4 w-4" />;
     case 'st-sets':
       return <Package className="h-4 w-4" />;
+    case 'fame-quests':
+      return <Award className="h-4 w-4" />;
   }
 }
 
@@ -100,7 +125,7 @@ export function MetaGuideView({
 
       {/* Compact Quick-Jump Strip to Dedicated 2026 Reference Tabs */}
       <section className="relative overflow-hidden rounded-2xl border border-[#1f2740] bg-[#101421] p-5 shadow-xl shadow-black/35 sm:p-6">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-400/80 via-amber-400/80 to-orange-400/80" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-400/80 via-amber-400/80 to-rose-400/80" />
 
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
@@ -112,13 +137,13 @@ export function MetaGuideView({
                 Explore Related 2026 Guides
               </h2>
               <p className="text-xs text-slate-400">
-                Jump directly into dedicated Enchanting, Forge, Mechanics, and ST Set tabs.
+                Jump directly into dedicated Enchanting, Forge, Mechanics, ST Sets, and Fame Quests tabs.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {RELATED_GUIDE_CARDS.map((card) => (
             <button
               key={card.tab}

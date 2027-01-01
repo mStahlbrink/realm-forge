@@ -10,6 +10,7 @@ import {
 } from 'react';
 import {
   ArrowUpDown,
+  Award,
   BookOpen,
   Compass,
   Filter,
@@ -61,6 +62,11 @@ const StSetsView = lazy(() =>
 );
 const PetsView = lazy(() =>
   import('./components/PetsView').then((m) => ({ default: m.PetsView })),
+);
+const FameQuestsView = lazy(() =>
+  import('./components/FameQuestsView').then((m) => ({
+    default: m.FameQuestsView,
+  })),
 );
 const EnchantsView = lazy(() =>
   import('./components/EnchantsView').then((m) => ({ default: m.EnchantsView })),
@@ -127,6 +133,13 @@ const NAV_TABS: readonly NavTabConfig[] = [
     Icon: PawPrint,
     activeClass:
       'bg-pink-500/20 text-pink-200 border border-pink-500/40 shadow-sm shadow-pink-500/10',
+  },
+  {
+    id: 'fame-quests',
+    label: 'Fame Quests',
+    Icon: Award,
+    activeClass:
+      'bg-rose-500/20 text-rose-200 border border-rose-400/45 shadow-sm shadow-rose-500/10',
   },
   {
     id: 'enchants',
@@ -238,6 +251,11 @@ export default function App() {
   const [stSetsQuery, setStSetsQuery] = useState<string>(() =>
     initialRoute?.tab === 'st-sets' ? (initialRoute.query ?? '') : '',
   );
+  const [fameQuery, setFameQuery] = useState<string>(() =>
+    initialRoute?.tab === 'fame-quests' && initialRoute.query
+      ? initialRoute.query
+      : '',
+  );
   const [enchantsQuery, setEnchantsQuery] = useState<string>(() =>
     initialRoute?.tab === 'enchants' ? (initialRoute.query ?? '') : '',
   );
@@ -295,6 +313,11 @@ export default function App() {
         };
       case 'pets':
         return { tab: 'pets' };
+      case 'fame-quests':
+        return {
+          tab: 'fame-quests',
+          query: fameQuery || undefined,
+        };
       case 'enchants':
         return {
           tab: 'enchants',
@@ -319,6 +342,7 @@ export default function App() {
     dungeonsBiome,
     dungeonQuery,
     stSetsQuery,
+    fameQuery,
     enchantsQuery,
     forgeQuery,
   ]);
@@ -427,6 +451,15 @@ export default function App() {
       case 'pets':
         listenerExpectedHashRef.current = buildUrlHash({ tab: 'pets' });
         break;
+      case 'fame-quests': {
+        const q = route.query ?? '';
+        setFameQuery(q);
+        listenerExpectedHashRef.current = buildUrlHash({
+          tab: 'fame-quests',
+          query: q || undefined,
+        });
+        break;
+      }
       case 'meta':
         listenerExpectedHashRef.current = buildUrlHash({ tab: 'meta' });
         break;
@@ -505,9 +538,19 @@ export default function App() {
   );
 
   const navigateToTab = useCallback(
-    (tab: 'enchants' | 'forge' | 'mechanics' | 'st-sets' | 'pets') => {
+    (
+      tab:
+        | 'enchants'
+        | 'forge'
+        | 'mechanics'
+        | 'st-sets'
+        | 'pets'
+        | 'fame-quests',
+    ) => {
       if (tab === 'forge') {
         setForgeQuery('');
+      } else if (tab === 'fame-quests') {
+        setFameQuery('');
       }
       setActiveTab(tab);
     },
@@ -556,6 +599,10 @@ export default function App() {
         break;
       case 'pets':
         setActiveTab('pets');
+        break;
+      case 'fame-quests':
+        setFameQuery(action.query);
+        setActiveTab('fame-quests');
         break;
       case 'mechanics':
         setActiveTab('mechanics');
@@ -643,7 +690,7 @@ export default function App() {
           </button>
         </div>
 
-        {/* Row 2: Crisp Full-Label 9-Tab Navigation Bar */}
+        {/* Row 2: Crisp Full-Label 10-Tab Navigation Bar */}
         <div className="border-t border-[#171e34] bg-[#090c14]/90 px-4 py-1.5 lg:px-6">
           <nav
             aria-label="Primary navigation"
@@ -981,6 +1028,25 @@ export default function App() {
                   <PetsView
                     onOpenLootFinder={handleDungeonJump}
                     onSelectClass={handleSelectClass}
+                  />
+                )}
+
+                {activeTab === 'fame-quests' && (
+                  <FameQuestsView
+                    key={`fame-quests-${jumpNonce}`}
+                    initialQuery={fameQuery}
+                    onOpenDungeon={(dungeonQuery) => {
+                      setDungeonsQuery(dungeonQuery);
+                      setDungeonsBiome('');
+                      setActiveTab('dungeons');
+                      setJumpNonce((n) => n + 1);
+                    }}
+                    onOpenBiome={(biomeName) => {
+                      setDungeonsQuery('');
+                      setDungeonsBiome(biomeName);
+                      setActiveTab('dungeons');
+                      setJumpNonce((n) => n + 1);
+                    }}
                   />
                 )}
 
