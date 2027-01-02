@@ -682,6 +682,16 @@ const ITEM_SPRITE_INDEX: Record<string, { name: string; src: string }> = {
   "winter boots": { name: "Winter Boots", src: "sprites/items/winter-boots.png" },
   "witch's brooch": { name: "Witch's Brooch", src: "sprites/items/witchs-brooch.png" },
   "withered poncho": { name: "Withered Poncho", src: "sprites/items/withered-poncho.png" },
+  "b o w": { name: "B.O.W.", src: "sprites/items/b-o-w.png" },
+  "b.o.w.": { name: "B.O.W.", src: "sprites/items/b-o-w.png" },
+  "bramble bow": { name: "Bramble Bow", src: "sprites/items/bramble-bow.png" },
+  "chasuble of holy light": { name: "Chasuble of Holy Light", src: "sprites/items/chasuble-of-holy-light.png" },
+  "coral bow": { name: "Coral Bow", src: "sprites/items/coral-bow.png" },
+  "piper's pan flute": { name: "Piper's Pan Flute", src: "sprites/items/pipers-pan-flute.png" },
+  "ring of cubed wisdom": { name: "Ring of Cubed Wisdom", src: "sprites/items/ring-of-cubed-wisdom.png" },
+  "ring of skeletal specters": { name: "Ring of Skeletal Specters", src: "sprites/items/ring-of-skeletal-specters.png" },
+  "skeletal specter ring": { name: "Ring of Skeletal Specters", src: "sprites/items/ring-of-skeletal-specters.png" },
+  "the triangle": { name: "The Triangle", src: "sprites/items/the-triangle.png" },
 };
 
 const RAW_TITLE_TO_KEYS: Record<string, string[]> = {

@@ -19151,9 +19151,316 @@ export const ITEM_TOOLTIPS: Record<string, ItemTooltipData> = {
       "Soulbound"
     ],
     "setName": "Scarecrow Trickster Set"
+  },
+  "bramble bow": {
+    "name": "Bramble Bow",
+    "tier": "UT",
+    "subtype": "Bow",
+    "gearTypeSummary": "Multi-shot piercing ranged weapon for Archer, Huntress & Bard.",
+    "description": "A prickly bow with unshaven thorns jutting out from the grip, making it unwieldy to fire.",
+    "shots": [
+      {
+        "damage": "30–45",
+        "shots": 3,
+        "rofPct": 120,
+        "range": 7.04,
+        "armorPiercing": false
+      }
+    ],
+    "stats": [],
+    "specials": [
+      "Awakened (Thornswarm): Engulf enemies in a torrent of rapid armor-piercing thorns (30–45 dmg × 3, 13.92 range) at 170% rate of fire."
+    ],
+    "tags": [
+      "Pierces Enemies",
+      "Tradeable"
+    ],
+    "awakened": "Thornswarm",
+    "feedPower": 80,
+    "forgefire": 60
+  },
+  "ring of skeletal specters": {
+    "name": "Ring of Skeletal Specters",
+    "tier": "UT",
+    "subtype": "Ring",
+    "gearTypeSummary": "Universal accessory boosting core stats, sustain, or special procs.",
+    "description": "A ghastly ring that calls upon the eager hands of an impossible undead creature.",
+    "stats": [
+      {
+        "stat": "HP",
+        "value": 80,
+        "text": "+80 HP"
+      },
+      {
+        "stat": "ATT",
+        "value": 3,
+        "text": "+3 ATT"
+      },
+      {
+        "stat": "WIS",
+        "value": 7,
+        "text": "+7 WIS"
+      }
+    ],
+    "specials": [
+      "On Taking Damage: Shots above 20 damage summon hands which slam the ground dealing 150 damage in a radius of 6 squares every second for 3 seconds",
+      "On enemy: Slowed for 0.8 seconds",
+      "Cooldown: 8 seconds",
+      "Awakened (Necrotic Knowledge): −10% Ability MP Cost and increases WIS by 20% of bonus WIS."
+    ],
+    "tags": [
+      "Soulbound"
+    ],
+    "awakened": "Necrotic Knowledge",
+    "forgefire": 500
+  },
+  "chasuble of holy light": {
+    "name": "Chasuble of Holy Light",
+    "tier": "UT",
+    "subtype": "Robe",
+    "gearTypeSummary": "Caster armor granting DEF, MP & WIS/ATT for Staff, Wand & Bard.",
+    "description": "An ornate robe worn by servants of the faith.",
+    "stats": [
+      {
+        "stat": "HP",
+        "value": 30,
+        "text": "+30 HP"
+      },
+      {
+        "stat": "MP",
+        "value": 30,
+        "text": "+30 MP"
+      },
+      {
+        "stat": "DEF",
+        "value": 12,
+        "text": "+12 DEF"
+      },
+      {
+        "stat": "VIT",
+        "value": 6,
+        "text": "+6 VIT"
+      },
+      {
+        "stat": "WIS",
+        "value": 6,
+        "text": "+6 WIS"
+      }
+    ],
+    "specials": [],
+    "tags": [
+      "Tradeable"
+    ],
+    "feedPower": 450,
+    "forgefire": 500
+  },
+  "coral bow": {
+    "name": "Coral Bow",
+    "tier": "UT",
+    "subtype": "Bow",
+    "gearTypeSummary": "Multi-shot piercing ranged weapon for Archer, Huntress & Bard.",
+    "description": "A bow fashioned from living coral found in only the deepest ocean trenches. It is the favored weapon of those that inhabit the realms beneath the waves.",
+    "shots": [
+      {
+        "damage": "75–95",
+        "shots": 2,
+        "rofPct": 125,
+        "range": 7.77,
+        "armorPiercing": false
+      }
+    ],
+    "stats": [],
+    "specials": [
+      "Awakened (Coral Volley): +5 DEX and fires a varying extra volley (1–3) of 10–20 armor-piercing arrows."
+    ],
+    "tags": [
+      "Pierces Enemies",
+      "Tradeable"
+    ],
+    "awakened": "Coral Volley",
+    "feedPower": 750,
+    "forgefire": 500
+  },
+  "piper's pan flute": {
+    "name": "Piper's Pan Flute",
+    "tier": "UT",
+    "subtype": "Lute",
+    "gearTypeSummary": "Bard ability — plays songs granting Inspired (+25% range) & party buffs.",
+    "description": "A peculiar instrument used by rat hunters of yore to lure rodents to their demise.",
+    "mpCost": 70,
+    "stats": [
+      {
+        "stat": "HP",
+        "value": 20,
+        "text": "+20 HP"
+      },
+      {
+        "stat": "VIT",
+        "value": 2,
+        "text": "+2 VIT"
+      }
+    ],
+    "specials": [
+      "Luring Melody: Captivate rats to follow you.",
+      "Party Effect: Within 4.5 sqrs Inspired for 4.5 seconds.",
+      "Projectile Speed Multiplier: x1.25"
+    ],
+    "tags": [
+      "Soulbound"
+    ]
+  },
+  "the triangle": {
+    "name": "The Triangle",
+    "tier": "UT",
+    "subtype": "Lute",
+    "gearTypeSummary": "Bard ability — plays songs granting Inspired (+25% range) & party buffs.",
+    "description": "Although quite simple, its sound is unmistakable. This isn't just any triangle.",
+    "mpCost": 100,
+    "stats": [
+      {
+        "stat": "ATT",
+        "value": 3,
+        "text": "+3 ATT"
+      },
+      {
+        "stat": "WIS",
+        "value": 3,
+        "text": "+3 WIS"
+      }
+    ],
+    "specials": [
+      "Self Only: On use, quadruples shot speed for 4 seconds.",
+      "On Use: Fires 3 piercing projectiles (300–450 base dmg each, passes obstacles, 10 range).",
+      "Damage per shot: 375 avg base, +25 per ATT over 55",
+      "Bonus ATT: 5 base, +0.0125 per WIS over 75"
+    ],
+    "tags": [
+      "Pierces Enemies",
+      "Passes Obstacles",
+      "Stat-Scaling",
+      "Soulbound"
+    ],
+    "forgefire": 700
+  },
+  "ring of cubed wisdom": {
+    "name": "Ring of Cubed Wisdom",
+    "tier": "UT",
+    "subtype": "Ring",
+    "gearTypeSummary": "Universal accessory boosting core stats, sustain, or special procs.",
+    "description": "A cubic sapphire embedded in a circular gold ring.",
+    "stats": [
+      {
+        "stat": "WIS",
+        "value": 5,
+        "text": "+5 WIS"
+      },
+      {
+        "stat": "HP",
+        "value": 175,
+        "text": "+175% Bonus WIS → HP"
+      },
+      {
+        "stat": "MP",
+        "value": 250,
+        "text": "+250% Bonus WIS → MP"
+      },
+      {
+        "stat": "ATT",
+        "value": 15,
+        "text": "+15% Bonus WIS → ATT"
+      },
+      {
+        "stat": "DEF",
+        "value": 15,
+        "text": "+15% Bonus WIS → DEF"
+      },
+      {
+        "stat": "SPD",
+        "value": 15,
+        "text": "+15% Bonus WIS → SPD"
+      },
+      {
+        "stat": "DEX",
+        "value": 15,
+        "text": "+15% Bonus WIS → DEX"
+      },
+      {
+        "stat": "VIT",
+        "value": 15,
+        "text": "+15% Bonus WIS → VIT"
+      }
+    ],
+    "specials": [
+      "HP, from bonus WIS: +1.75 per bonus WIS (+175%)",
+      "MP, from bonus WIS: +2.5 per bonus WIS (+250%)",
+      "ATT / DEF / SPD / DEX / VIT, from bonus WIS: +0.15 each per bonus WIS (+15%)"
+    ],
+    "tags": [
+      "Soulbound"
+    ],
+    "forgefire": 700
+  },
+  "b o w": {
+    "name": "B.O.W.",
+    "tier": "UT",
+    "subtype": "Bow",
+    "gearTypeSummary": "Multi-shot piercing ranged weapon for Archer, Huntress & Bard.",
+    "description": "The arrows of this grotesque bow are laced with an inverted energy, causing shots to lose velocity and create brief barriers.",
+    "shots": [
+      {
+        "damage": "70–95",
+        "shots": 5,
+        "rofPct": 120,
+        "range": 11.2,
+        "armorPiercing": false
+      }
+    ],
+    "stats": [],
+    "specials": [
+      "Burst Count: 3",
+      "Burst Delay: 1 second",
+      "Minimum Burst Delay: 0.6 seconds",
+      "Inverted Energy: Shots decelerate from 18 to 2 tiles/s over 1.2s (11.2 tile max travel), creating brief piercing arrow barriers."
+    ],
+    "tags": [
+      "Pierces Enemies",
+      "Soulbound"
+    ],
+    "feedPower": 950,
+    "forgefire": 700
   }
 };
 
+function normalizeTooltipKey(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/crystallized/g, 'crystallised')
+    .replace(/[^a-z0-9'\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const TOOLTIP_KEY_ALIASES: Record<string, string> = {
+  'b.o.w.': 'b o w',
+  'b.o.w': 'b o w',
+  'skeletal specter ring': 'ring of skeletal specters',
+  'skeletal specters': 'ring of skeletal specters',
+  'cubed wisdom': 'ring of cubed wisdom',
+  'pan flute': "piper's pan flute",
+  'triangle': 'the triangle',
+  'chasuble': 'chasuble of holy light',
+  'cbow': 'coral bow',
+};
+
 export function getItemTooltipByKey(key: string): ItemTooltipData | undefined {
-  return ITEM_TOOLTIPS[key];
+  if (ITEM_TOOLTIPS[key]) return ITEM_TOOLTIPS[key];
+  const lower = key.toLowerCase().trim();
+  if (ITEM_TOOLTIPS[lower]) return ITEM_TOOLTIPS[lower];
+  const alias = TOOLTIP_KEY_ALIASES[lower];
+  if (alias && ITEM_TOOLTIPS[alias]) return ITEM_TOOLTIPS[alias];
+  const norm = normalizeTooltipKey(key);
+  if (ITEM_TOOLTIPS[norm]) return ITEM_TOOLTIPS[norm];
+  const normAlias = TOOLTIP_KEY_ALIASES[norm];
+  return normAlias ? ITEM_TOOLTIPS[normAlias] : undefined;
 }

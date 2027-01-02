@@ -1537,7 +1537,7 @@ export const BOW_CLASSES: ClassGuide[] = [
     difficulty: 'Beginner Friendly',
     playstyleTags: ['Party Buffer', 'Long-Range Sniper', 'High DEX / WIS', 'Robe Sustain'],
     summary:
-      'The ultimate bow-wielding robe support and sniper. Bard trades raw base ATT (55) for massive 70 DEX, 75 WIS, 400 MP, and permanent +25% projectile range via Inspired—turning short-range monsters like Bow of the Void and Makakoyumi into safe lasers while providing party Damaging, Speedy, and absurd Wretched Rags tankiness.',
+      "The ultimate bow-wielding robe support and sniper. Bard trades raw base ATT (55) for 70 DEX, 75 WIS, 400 MP, and permanent +25% Inspired range across two signature endgame paths: premier group support (Noble Mandolin, Taiko Drums & Piper's Pan Flute alongside Wretched Rags / Neo Alien tankiness) and a devastating WIS-stacking DPS sniper (The Triangle + Ritual Robe + Ring of Cubed Wisdom + Awakened Soulful Mastery Doom Bow).",
     subWeaponVerdict: {
       subWeaponName: 'Longbows',
       verdict: 'SITUATIONAL',
@@ -1554,17 +1554,24 @@ export const BOW_CLASSES: ClassGuide[] = [
       vit: 45,
       wis: 75,
     },
+    videoReference: {
+      title: 'ROTMG Exalt | Hierarchy of Loot | Bard',
+      creator: 'Mort',
+      url: 'https://www.youtube.com/watch?v=INs6i2GmJ78',
+      date: 'Aug 19, 2026',
+      note: 'Hierarchy of Loot Bard progression, Awakened enchants & WIS-stacking The Triangle sniper path.',
+    },
     stages: [
       {
         id: 'starter',
         stageNumber: 1,
         title: 'Fresh / Starter (Lv 1–20)',
         shortTitle: 'Starter',
-        subtitle: 'Inspired Range Buff, Spider Den Ichors, Adventurer’s Scarf & Loot Set',
+        subtitle: 'Inspired Range Buff, Bramble Bow (Thornswarm), Spider Den Ichors, Adventurer’s Scarf & Loot Set',
         goalSummary:
-          'Abuse Tiered Lute’s instant +25% Inspired range and DEF from level 1, stockpile Spider Den Healing Ichors, watch for Adventurer’s Scarf in Rookie biomes, and build a 4-slot Loot Swap Set.',
+          'Abuse Tiered Lute’s instant +25% Inspired range and DEF from level 1, grab Bramble Bow (Thornswarm) from Forest Maze, stockpile Spider Den Healing Ichors, watch for Adventurer’s Scarf in Rookie biomes, and build a 4-slot Loot Swap Set.',
         keyTip:
-          'Even a T0 Lute immediately grants +25% range (Inspired) and DEF! Keep Inspired active whenever shooting so you out-range dangerous early gods effortlessly.',
+          'Even a T0 Lute immediately grants +25% range (Inspired) and DEF! Keep Inspired active whenever shooting so you out-range dangerous early gods effortlessly—and don’t sleep on Forest Maze Bramble Bow with Awakened Thornswarm.',
         items: [
           {
             id: 'bard-s1-basics',
@@ -1576,6 +1583,19 @@ export const BOW_CLASSES: ClassGuide[] = [
             dungeon: 'Realm Drops',
             biomeOrBoss: 'Lowlands & Beginner Biomes',
             why: 'Tiered Lutes grant +25% projectile range (Inspired) plus bonus DEF immediately from T0—making Bard one of the safest fresh-start levelers in RotMG.',
+          },
+          {
+            id: 'bard-s1-bramble-bow',
+            name: 'Bramble Bow',
+            slot: 'Weapon',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'GREAT',
+            dungeon: 'Forest Maze',
+            biomeOrBoss: 'Low Forest / Nature Ruins — Mama Megamoth',
+            why: 'Huge early sleeper bow from a starter dungeon — rolling its Awakened Thornswarm enchantment turns it into a rapid armor-piercing thorn hose matching Thousand Shot (Tier 5 dungeon) DPS!',
+            enchantTip: 'Hunt Awakened Thornswarm (170% RoF armor-piercing thorns) to carry you deep into mid-game.',
+            isAwakenedNotable: true,
           },
           {
             id: 'bard-s1-spider-den',
@@ -1629,9 +1649,9 @@ export const BOW_CLASSES: ClassGuide[] = [
         stageNumber: 2,
         title: 'Early Game (Potting 6/8 & Essential Lutes)',
         shortTitle: 'Early',
-        subtitle: 'Snake Charmer Pungi, Wavecrest Concertina & Mad Lab Robe',
+        subtitle: 'Snake Charmer Pungi, Wavecrest Concertina, Mad Lab Robe & UDL WIS/Doom Bow Core',
         goalSummary:
-          'Immediately grab Snake Charmer Pungi (Snake Pit) for zero-cooldown Speedy and Wavecrest Concertina (Deadwater Docks) for 70-DEX-scaling parrot DPS, plus Robe of the Mad Scientist for -25% MP cost.',
+          'Immediately grab Snake Charmer Pungi & Snake Eye Ring (Snake Pit), Wavecrest Concertina (Deadwater Docks), Robe of the Mad Scientist (-25% MP cost), and Undead Lair’s Awakened Doom Bow (Soulful Mastery) + Ring of Skeletal Specters (T-Room).',
         keyTip:
           'Snake Charmer Pungi is a DAY-1 MUST HAVE: +7 passive SPD and 4s Speedy with zero cooldown! Pair it with Robe of the Mad Scientist (-25% MP cost) to rush mid-tier dungeons faster than almost any class. ST note: Bard has NO dedicated early-game ST set—rely on cross-class ST bows (Resplendent Bow from Ancient Ruins & armor-piercing Bergenia Bow from Magic Woods) to patch Bard’s 55 base ATT!',
         items: [
@@ -1645,6 +1665,19 @@ export const BOW_CLASSES: ClassGuide[] = [
             dungeon: 'Snake Pit',
             biomeOrBoss: 'Stheno the Snake Queen',
             why: 'Mandatory day-1 Lute! Grants +7 passive SPD and 4s Speedy with ZERO cooldown—stays in your inventory permanently as Bard’s rushing tool.',
+          },
+          {
+            id: 'bard-s2-snake-eye-ring',
+            name: 'Snake Eye Ring',
+            slot: 'Ring',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'SWAPOUT',
+            dungeon: 'Snake Pit',
+            biomeOrBoss: 'Stheno the Snake Queen',
+            why: 'Classic quick swapout ring — trigger Speedy (and Damaging with Awakened Draconic Gaze) on ability use, then immediately swap back to your primary ring.',
+            enchantTip: 'Roll Awakened Draconic Gaze (+60 MP, +3 ATT, +3 SPD + 1.6s Damaging on Lute cast).',
+            isAwakenedNotable: true,
           },
           {
             id: 'bard-s2-concertina',
@@ -1680,6 +1713,17 @@ export const BOW_CLASSES: ClassGuide[] = [
             why: 'Easy early cross-class ST armor-piercing bow (160–195 dmg, ignores DEF). Especially valuable on Bard because your low 55 base ATT loses heavy DPS against armored enemies—Inspired stretches its safe range even further.',
           },
           {
+            id: 'bard-s2-woodland-robe',
+            name: 'Woodland Robe',
+            slot: 'Armor',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'GREAT',
+            dungeon: 'Magic Woods',
+            biomeOrBoss: 'Fountain Spirit',
+            why: 'Super easy Rookie-tier robe upgrade (+12 DEF, +5 DEX, +5 SPD, +5 WIS) with Fey Assistance fairy procs while farming Magic Woods for Bergenia Bow and SPD/DEX pots.',
+          },
+          {
             id: 'bard-s2-leaf-bow',
             name: 'Leaf Bow',
             slot: 'Weapon',
@@ -1700,8 +1744,23 @@ export const BOW_CLASSES: ClassGuide[] = [
             tierLabel: 'UT',
             priority: 'GREAT',
             dungeon: 'Undead Lair',
-            biomeOrBoss: 'Septavius the Ghost God',
-            why: 'Punchy early single-shot bow and the direct Forge base for Clockwork Repeater (with Kogbold Enhancement Core).',
+            biomeOrBoss: 'Septavius the Ghost God (Undead Lair & Heroic Undead Lair)',
+            why: 'Punchy single-shot sniper (from Undead Lair & Heroic Undead Lair) and the direct Forge base for Clockwork Repeater (with Kogbold Enhancement Core). Awakened Soulful Mastery turns it into an endgame monster — 1,111 base dmg at 18% RoF, longer range, and +33% bonus WIS → ATT & +33% bonus ATT → WIS, pairing insanely with Ritual Robe, Ring of Cubed Wisdom, and The Triangle!',
+            enchantTip: 'Roll Awakened Soulful Mastery (1,111 base dmg + 33% bonus WIS ↔ ATT conversion) for WIS-stacking sniper builds.',
+            isAwakenedNotable: true,
+          },
+          {
+            id: 'bard-s2-skeletal-specters',
+            name: 'Ring of Skeletal Specters',
+            slot: 'Ring',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'GREAT',
+            dungeon: 'Undead Lair',
+            biomeOrBoss: 'Lair Spectral Skeleton (T-Room Boss ONLY — NOT Septavius)',
+            why: 'Huge early WIS Bard ring (+80 HP, +3 ATT, +7 WIS + Slowing retaliatory hands) — and with Awakened Necrotic Knowledge (-10% MP cost & +20% of bonus WIS as extra WIS) it supercharges The Triangle, Soulful Mastery Doom Bow, and Motivational Megaphone!',
+            enchantTip: 'Roll Awakened Necrotic Knowledge (-10% MP cost + 20% extra bonus WIS scaling).',
+            isAwakenedNotable: true,
           },
           {
             id: 'bard-s2-mad-lab',
@@ -1743,11 +1802,11 @@ export const BOW_CLASSES: ClassGuide[] = [
         stageNumber: 3,
         title: 'Early-Mid Game (6/8 → 8/8 & Utility Lutes)',
         shortTitle: 'Early-Mid',
-        subtitle: 'Divine Amulet of Dispersion, Deathless Crossbow, Storm Caller ST & Agent of Oryx',
+        subtitle: "Divine Amulet of Dispersion, Coral Bow, Piper's Pan Flute, Deathless Crossbow & WIS Robes",
         goalSummary:
-          'Farm a Divine 4-slot Amulet of Dispersion in Haunted Cemetery, grab Deathless Crossbow (Cursed Library), cash in Agent of Oryx shards (Chief’s War Horn / Predator Bow / Judge’s Robe), and treat Feargus’s Storm Caller ST set in Lair of Draconis as an optional AoE swapout.',
+          "Farm a Divine 4-slot Amulet of Dispersion in Haunted Cemetery, grab Coral Bow (Ocean Trench), Thousand Shot (Encore), Deathless Crossbow (Cursed Library), Piper's Pan Flute (Abandoned City), and WIS/survival robes (Chasuble of Holy Light / Shendyt of Geb), plus Agent of Oryx shards.",
         keyTip:
-          'Remember Bard’s 55 base ATT! Prioritize ATT IV / Tradeoff ATT IV enchants first. ST honesty check: Storm Caller (Feargus in Lair of Draconis) is Bard’s earliest dedicated ST set, but Wind Dancer Robe’s -5 ATT hurts Bard’s low base ATT—only use Thundering Chorus / Hailstorm as optional bonus drops while farming LoD, never detour away from Pungi, Wavecrest Concertina, or Stage 4 Spectral Pen!',
+          'Remember Bard’s 55 base ATT! Prioritize ATT IV / Tradeoff ATT IV enchants first. ST honesty check (Mort’s verdict on Storm Caller in Lair of Draconis): “Kinda ehh” — Wind Dancer Robe’s -5 ATT hurts Bard’s low base ATT, so skip chasing the full set and go straight for The Triangle in The Third Dimension instead!',
         items: [
           {
             id: 'bard-s3-dispersion',
@@ -1761,6 +1820,30 @@ export const BOW_CLASSES: ClassGuide[] = [
             why: 'Farm specifically for a Divine 4-slot (or Legendary) base so your Spectral Penitentiary Amulet of Restoration upgrade keeps all slots.',
           },
           {
+            id: 'bard-s3-coral-bow',
+            name: 'Coral Bow',
+            slot: 'Weapon',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'GREAT',
+            dungeon: 'Ocean Trench',
+            biomeOrBoss: 'Thessal the Mermaid Goddess',
+            why: 'Premier low-DEF shredding bow — Awakened Coral Volley adds +5 DEX and fires a concentrated volley of extra arrows that melt low-DEF bosses.',
+            enchantTip: 'Roll Awakened Coral Volley (+5 DEX + concentrated volley arrows) for low-DEF shredding.',
+            isAwakenedNotable: true,
+          },
+          {
+            id: 'bard-s3-thousand-shot',
+            name: 'Thousand Shot',
+            slot: 'Weapon',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'SWAPOUT',
+            dungeon: "Puppet Master's Encore",
+            biomeOrBoss: 'The Puppet Master (Encore)',
+            why: 'Ultra-long-range rapid-fire bow (+30 MP) stretched even further by Inspired — marginally behind Awakened Coral Bow at 0 DEF, but holds its own cleanly by 15+ DEF.',
+          },
+          {
             id: 'bard-s3-st-deathless-crossbow',
             name: 'Deathless Crossbow',
             slot: 'Weapon',
@@ -1772,6 +1855,39 @@ export const BOW_CLASSES: ClassGuide[] = [
             why: 'Cross-class ST “budget Void Bow” from Cursed Library—Bard’s +25% Inspired buff fixes its shorter spread range just like Bow of the Void later, giving chunky Stage 3 DPS.',
           },
           {
+            id: 'bard-s3-pipers-pan-flute',
+            name: "Piper's Pan Flute",
+            slot: 'Ability',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'SWAPOUT',
+            dungeon: 'Abandoned City',
+            biomeOrBoss: 'Mammoth Rat (Rat Extermination minigame in Abandoned City)',
+            why: 'Grants +20 HP, +2 VIT, Party Inspired (4.5s, 4.5 sqrs), and Luring Melody (captivates rats). Featured in Mort’s guide as a handy early utility Lute (note: live Dec 2026 client XML lists Party Inspired + Luring Melody rather than Party Healing — grab Taiko Drums or Angelic Bard ST for guaranteed Party Healing).',
+          },
+          {
+            id: 'bard-s3-chasuble',
+            name: 'Chasuble of Holy Light',
+            slot: 'Armor',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'GREAT',
+            dungeon: 'Manor of the Immortals',
+            biomeOrBoss: 'Lord Ruthven',
+            why: 'Clean early-mid survival robe (+30 HP, +30 MP, +12 DEF, +6 VIT, +6 WIS) — great alternative to Woodland Robe when you prefer raw HP, MP, and extra WIS over fairy procs.',
+          },
+          {
+            id: 'bard-s3-shendyt',
+            name: 'Shendyt of Geb',
+            slot: 'Armor',
+            tierKind: 'ST',
+            tierLabel: 'ST',
+            priority: 'GREAT',
+            dungeon: 'Tomb of the Ancients',
+            biomeOrBoss: 'Geb (Tomb of the Ancients)',
+            why: 'Tanky cross-class ST robe (+25 HP, +25 MP, +15 DEF, +7 VIT, +7 WIS) bridging straight into WIS-focused Bard sets before Ritual Robe.',
+          },
+          {
             id: 'bard-s3-st-storm-caller',
             name: 'Thundering Chorus & Storm Caller ST Set (Hailstorm / Wind Dancer / Augur)',
             slot: 'Ability',
@@ -1780,7 +1896,7 @@ export const BOW_CLASSES: ClassGuide[] = [
             priority: 'SWAPOUT',
             dungeon: 'Lair of Draconis',
             biomeOrBoss: 'Feargus the Obsidian Dragon (Lair of Draconis) & Mighty Quest Chest',
-            why: 'Bard’s earliest dedicated ST set: Thundering Chorus (+5 DEF) grants 7s Inspired + a 1200-dmg AoE Lightning Strike + 7 random 200–250 blasts, while Hailstorm is a tight armor-piercing & enemy-piercing bow. Wind Dancer Robe (+13 DEF, +7 SPD, +12 DEX, -5 ATT) doubles cast range to 10 tiles and Augur of the Tempest (+75 HP, +5 SPD, +5 DEX) adds recursive blasts alongside 2pc/3pc/4pc HP/DEF/DEX/SPD bonuses—fun bonus AoE swapout while farming LoD, though -5 ATT on the robe keeps it behind Mad Lab / Spectral Pen staples.',
+            why: 'Bard’s earliest dedicated ST set (Thundering Chorus + Hailstorm + Wind Dancer + Augur). Mort’s candid verdict: “Kinda ehh — skip chasing the full set and go straight for The Triangle in The Third Dimension instead.” Wind Dancer Robe’s -5 ATT hurts Bard’s low base ATT, so treat any pieces strictly as optional bonus drops.',
           },
           {
             id: 'bard-s3-predator',
@@ -1831,14 +1947,38 @@ export const BOW_CLASSES: ClassGuide[] = [
       {
         id: 'mid',
         stageNumber: 4,
-        title: 'Mid Game (Spectral Pen, MV & Sustain Power Spike)',
+        title: 'Mid Game (3D WIS Core, Spectral Pen & MV Power Spike)',
         shortTitle: 'Mid',
-        subtitle: 'Motivational Megaphone, Wretched Rags, Taiko Drums & Ritual Robe',
+        subtitle: 'The Triangle, Ring of Cubed Wisdom, Motivational Megaphone, Wretched Rags, Taiko Drums & Ritual Robe',
         goalSummary:
-          'Farm Spectral Penitentiary for Motivational Megaphone (WIS-scaling burst + heal), Wretched Rags (converts 400 MP into huge HP), and Amulet of Restoration, then grab Taiko Drums & Flowering Kimono from Moonlight Village.',
+          'Farm The Third Dimension for Bard’s WIS-sniper engine (The Triangle + Ring of Cubed Wisdom), clear Spectral Penitentiary for Motivational Megaphone, Wretched Rags, and Amulet of Restoration, forge Clockwork Repeater, and grab Ritual Robe (Cultist Hideout) plus Taiko Drums & Flowering Kimono from Moonlight Village.',
         keyTip:
-          'Wretched Rags is custom-made for Bard’s 400 base MP: rolling MP IV enchants converts straight into massive Max HP! ST verdict for Stage 4: Angelic Bard ST pieces now drop naturally from Veteran Biome Legion enemies (great passive Healing+Inspired swapout before Taiko Drums), whereas Crystal Cavern’s Ancestral Shaman ST set (Firestarter / Sacred Lute / Ritualistic Pa’u / Tiki Pendant) is skippable—low DEF/HP and outclassed by Megaphone, Taiko Drums, and Wretched Rags.',
+          'Two huge Stage 4 forks: The Third Dimension (The Triangle + Ring of Cubed Wisdom) paired with Ritual Robe & Awakened Soulful Mastery Doom Bow explodes WIS-scaling DPS, while Spectral Pen’s Wretched Rags converts Bard’s 400 base MP (+ MP IV enchants) into colossal Max HP! ST notes: Angelic Bard ST drops passively from Veteran Biome Legions (great Healing+Inspired swapout before Taiko Drums), and Crystal Cavern’s Ancestral Shaman ST Lute (Sacred Lute) is fun with the full set if you happen to complete it, though low DEF/HP keeps it outclassed by The Triangle, Megaphone, Taiko Drums, and Wretched Rags.',
         items: [
+          {
+            id: 'bard-s4-the-triangle',
+            name: 'The Triangle',
+            slot: 'Ability',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'MUST HAVE',
+            dungeon: 'The Third Dimension',
+            biomeOrBoss: 'Tesseract Goddess & Masquarerader',
+            why: 'Arguably Bard’s #1 personal DPS Lute (+3 ATT, +3 WIS)! Grants self-only 4× projectile speed for 4s plus WIS-scaled bonus ATT (+5 ATT, +1 per 8 WIS over 75) and extra range — turns Soulful Mastery Doom Bow, Clockwork Repeater, and Makakoyumi into instant-hit lasers!',
+            enchantTip: 'Stack WIS IV + % Mana Regen IV to push bonus ATT and range scaling past 75 WIS.',
+          },
+          {
+            id: 'bard-s4-cubed-wisdom',
+            name: 'Ring of Cubed Wisdom',
+            slot: 'Ring',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'MUST HAVE',
+            dungeon: 'The Third Dimension',
+            biomeOrBoss: 'Tesseract Goddess',
+            why: 'The ultimate WIS-stacking engine (+5 WIS, converting bonus WIS into +175% HP, +250% MP, and +15% DEF/SPD/DEX/ATT/VIT)! Pairs explosively with The Triangle, Ritual Robe, and Awakened Soulful Mastery Doom Bow.',
+            enchantTip: 'Roll WIS IV + Tradeoff WIS IV — every extra point of bonus WIS multiplies ALL your other stats.',
+          },
           {
             id: 'bard-s4-megaphone',
             name: 'Motivational Megaphone',
@@ -1860,7 +2000,7 @@ export const BOW_CLASSES: ClassGuide[] = [
             priority: 'MUST HAVE',
             dungeon: 'Spectral Penitentiary',
             biomeOrBoss: 'Groundskeeper Gretch (Mini-Boss)',
-            why: 'Converts Bard’s massive 400 MP pool into huge Max HP—anchor piece of the unkillable high-MP endgame sustain build!',
+            why: 'Converts Bard’s massive 400 MP pool into huge Max HP—anchor piece of the unkillable high-MP endgame sustain build! Better for raw survivability, though behind Ritual Robe for WIS-scaling damage.',
             enchantTip: 'Roll MP IV enchants on Wretched Rags to convert extra MP directly into Max HP.',
           },
           {
@@ -1884,7 +2024,7 @@ export const BOW_CLASSES: ClassGuide[] = [
             priority: 'GREAT',
             dungeon: 'Cultist Hideout',
             biomeOrBoss: 'Malus',
-            why: 'Massive +20–25 WIS bonus that sends Motivational Megaphone burst damage and WIS-scaling Lute buffs through the roof.',
+            why: 'Massive +20–25 WIS bonus that supercharges The Triangle, Ring of Cubed Wisdom, Awakened Soulful Mastery Doom Bow, and Motivational Megaphone burst damage.',
           },
           {
             id: 'bard-s4-clockwork',
@@ -1895,8 +2035,19 @@ export const BOW_CLASSES: ClassGuide[] = [
             priority: 'GREAT',
             dungeon: 'Kogbold Steamworks',
             biomeOrBoss: 'Forge: Doom Bow + Kogbold Enhancement Core',
-            why: 'Upgrades your slotted Doom Bow into a fast, hard-hitting repeater that feels ultra-safe with +25% Inspired range.',
+            why: 'Upgrades your slotted Doom Bow into a fast, hard-hitting repeater that feels ultra-safe with +25% Inspired range and The Triangle’s 4× shot speed. Best for high DEF enemies.',
             isForgeUpgrade: true,
+          },
+          {
+            id: 'bard-s4-bow',
+            name: 'B.O.W.',
+            slot: 'Weapon',
+            tierKind: 'UT',
+            tierLabel: 'UT',
+            priority: 'SWAPOUT',
+            dungeon: 'High Tech Terror',
+            biomeOrBoss: 'F.E.R.A.L.',
+            why: 'Slight shot-delay makes aiming quirky at first, but deals 1.1k–1.2k more DPS than unawakened Doom Bow against medium-DEF bosses — strong mid-game burst swapout.',
           },
           {
             id: 'bard-s4-taiko',
@@ -1940,7 +2091,7 @@ export const BOW_CLASSES: ClassGuide[] = [
         shortTitle: 'Late',
         subtitle: 'Noble Mandolin, Bow of the Void, Vesture, Warmonger, Umi & Neo Alien',
         goalSummary:
-          'Unlock Bard’s game-changing endgame whites: Noble Mandolin (Shatters), Bow of the Void (Void), Vesture of Duality (O3), Makakoyumi & Kagenohikari (MV Umi), and the Neo Alien robe/bow kit.',
+          'Unlock Bard’s game-changing endgame whites: Noble Mandolin & The Forgotten Crown (Shatters), Bow of the Void (Void), Vesture of Duality / Diplomatic Robe (O3), Makakoyumi & Kagenohikari (MV Umi), and the Neo Alien robe/bow kit.',
         keyTip:
           'Inspired (+25% range) uniquely transforms Bow of the Void, Makakoyumi, and Warmonger on Bard—fixing short-range drawbacks completely and turning Warmonger into a near full-screen cannon!',
         items: [
@@ -1964,7 +2115,7 @@ export const BOW_CLASSES: ClassGuide[] = [
             priority: 'MUST HAVE',
             dungeon: 'The Shatters',
             biomeOrBoss: 'The Forgotten King',
-            why: 'Bard’s undisputed BiS raid & DPS Lute! Grants party-wide Damaging plus self projectile speed and massive offensive scaling.',
+            why: 'Bard’s undisputed BiS raid & group DPS Lute! Grants party-wide Damaging plus self projectile speed and massive offensive scaling.',
           },
           {
             id: 'bard-s5-o3-robes',
@@ -2001,14 +2152,14 @@ export const BOW_CLASSES: ClassGuide[] = [
           },
           {
             id: 'bard-s5-endgame-rings',
-            name: "The Twilight Gemstone, Chrysalis of Eternity, Exalted God's Horn & Overclocking Amulet",
+            name: "The Forgotten Crown, The Twilight Gemstone, Chrysalis of Eternity, Exalted God's Horn & Overclocking Amulet",
             slot: 'Ring',
             tierKind: 'UT',
             tierLabel: 'UT',
             priority: 'MUST HAVE',
             dungeon: 'The Shatters',
-            biomeOrBoss: 'Shatters 2nd (Gemstone) / 3rd (Chrysalis), O3 (Horn) & Adv. Kogbold (Overclocking)',
-            why: 'Twilight Gemstone powers infinite Lute/Wretched Rags/Taiko uptime, while Overclocking Amulet and Chrysalis push pure raid DPS parses.',
+            biomeOrBoss: 'Shatters 3rd (Forgotten Crown / Chrysalis) & 2nd (Gemstone), O3 (Horn) & Adv. Kogbold (Overclocking)',
+            why: 'The Forgotten Crown (+110 HP, +6 ATT, +6 DEX) is Mort’s primary endgame DPS ring alongside Chrysalis of Eternity and Overclocking Amulet for pure raid parses, while Twilight Gemstone powers infinite Lute/Wretched Rags/Taiko uptime.',
           },
           {
             id: 'bard-s5-neo-alien',
@@ -2030,11 +2181,11 @@ export const BOW_CLASSES: ClassGuide[] = [
         stageNumber: 6,
         title: 'Endgame BiS Summary & Enchants',
         shortTitle: 'Endgame BiS',
-        subtitle: 'Raid/Pure DPS, Neo Alien All-Rounder & Unkillable High-MP Sustain',
+        subtitle: 'Raid/Pure DPS, WIS-Stacking "The Triangle" Sniper, Neo Alien & High-MP Sustain',
         goalSummary:
-          'Pick your endgame specialty: Noble Mandolin + Vesture for raid-leading pure DPS, Neo Alien for balanced safety/damage, or Wretched Rags + Taiko + Gemstone/Kagenohikari for near-immortal sustain.',
+          'Pick your endgame specialty: Noble Mandolin + Vesture for raid-leading pure DPS, The Triangle + Soulful Mastery Doom Bow + Ritual Robe + Ring of Cubed Wisdom for WIS-stacking sniper bursts, Neo Alien for balanced safety/damage, or Wretched Rags + Taiko + Gemstone/Kagenohikari for near-immortal sustain.',
         keyTip:
-          'Enchant priority #1 on Bard: roll ATT IV / Tradeoff ATT IV on weapons & rings to patch Bard’s 55 base ATT! On Lutes stack WIS IV + % Mana Regen, and on Wretched Rags stack MP IV for Max HP.',
+          'Enchant priority #1 on Bard: roll ATT IV / Tradeoff ATT IV on weapons & rings to patch Bard’s 55 base ATT (or stack WIS IV / Tradeoff WIS IV when running The Triangle + Ring of Cubed Wisdom + Soulful Mastery Doom Bow)! On Lutes stack WIS IV + % Mana Regen, and on Wretched Rags stack MP IV for Max HP.',
         items: [
           {
             id: 'bard-s6-raid-dps',
@@ -2044,9 +2195,9 @@ export const BOW_CLASSES: ClassGuide[] = [
             tierLabel: 'PRIMARY BiS',
             priority: 'MUST HAVE',
             dungeon: 'The Shatters',
-            biomeOrBoss: 'Shatters, Moonlight Village, O3 Leucoryx & Adv. Kogbold',
-            why: 'Pinnacle raid-buffing DPS setup—brings party Damaging via Noble Mandolin while patching 55 ATT with Vesture of Duality and top parse weapons.',
-            enchantTip: 'ATT IV + Overwhelming Strikes (weapon); WIS IV + % Mana Regen (Mandolin).',
+            biomeOrBoss: 'Shatters, The Third Dimension, Moonlight Village, O3 & Adv. Kogbold',
+            why: 'Pinnacle raid-buffing and personal DPS setup—brings party Damaging via Noble Mandolin (or swaps straight to The Triangle as Bard’s personal DPS BiS Lute for 4× shot speed + WIS-scaled ATT) while patching 55 ATT with Vesture of Duality / Diplomatic Robe, The Forgotten Crown, and top parse weapons.',
+            enchantTip: 'ATT IV + Overwhelming Strikes (weapon); WIS IV + % Mana Regen (Mandolin / The Triangle).',
           },
           {
             id: 'bard-s6-neo-allrounder',
@@ -2080,8 +2231,8 @@ export const BOW_CLASSES: ClassGuide[] = [
             tierLabel: 'SWAPOUT',
             priority: 'GREAT',
             dungeon: 'Snake Pit',
-            biomeOrBoss: 'Snake Pit, Agent of Oryx & Deadwater Docks',
-            why: 'Zero-cooldown Speedy rushing (Pungi), AoE Slow crowd control (War Horn), and DEX-scaling parrot summon DPS (Concertina).',
+            biomeOrBoss: 'Snake Pit, Abandoned City, The Third Dimension, Agent of Oryx & Deadwater Docks',
+            why: "Zero-cooldown Speedy rushing (Pungi), AoE Slow crowd control (War Horn), DEX-scaling parrot DPS (Concertina), Piper's Pan Flute (+20 HP/+2 VIT Inspired/Rat utility), and The Triangle as your personal DPS laser Lute.",
           },
         ],
       },
@@ -2111,7 +2262,7 @@ export const BOW_CLASSES: ClassGuide[] = [
         ring: {
           name: 'Overclocking Amulet or Chrysalis of Eternity',
           source: 'Adv. Kogbold Steamworks / The Shatters',
-          note: 'Overclocking Amulet for maximum parses; Chrysalis for balanced HP + offense.',
+          note: 'Overclocking Amulet for maximum parses; Chrysalis or The Forgotten Crown for balanced HP + offense.',
         },
       },
       {
@@ -2168,13 +2319,52 @@ export const BOW_CLASSES: ClassGuide[] = [
           note: 'Gemstone for massive MP + rapid Lute casting; Kagenohikari for spirit-healing & Curse sustain.',
         },
       },
+      {
+        id: 'bard-build-triangle-wis',
+        name: 'WIS-Stacking "The Triangle" Sniper',
+        badge: 'VIDEO BiS',
+        summary:
+          "Inspired by Mort's Aug 2026 Hierarchy of Loot ideal set — centers around The Triangle (4× shot speed + WIS-scaled ATT) paired with Awakened Soulful Mastery Doom Bow or Clockwork Repeater.",
+        weapon: {
+          name: 'Doom Bow (Awakened Soulful Mastery) or Clockwork Repeater',
+          source: 'Undead Lair / Heroic UDL / Kogbold Forge',
+          note: 'Soulful Mastery converts +33% bonus WIS into ATT (1,111 base dmg); swap to Clockwork Repeater for high DEF or Makakoyumi/Warmonger for parses.',
+        },
+        ability: {
+          name: 'The Triangle',
+          source: 'The Third Dimension — Tesseract Goddess',
+          note: "4× shot speed laser buff + WIS-scaled bonus ATT; carry Taiko Drums, Noble Mandolin, Piper's Pan Flute & Pungi as swapouts.",
+        },
+        armor: {
+          name: 'Diplomatic Robe or Ritual Robe',
+          source: "Oryx's Sanctuary (Dammah) / Cultist Hideout",
+          note: 'Diplomatic Robe for peak endgame burst + turret DPS; Ritual Robe (+20 WIS) to supercharge Soulful Mastery, The Triangle & Ring of Cubed Wisdom.',
+        },
+        ring: {
+          name: 'The Forgotten Crown or Ring of Cubed Wisdom',
+          source: 'The Shatters / The Third Dimension',
+          note: 'The Forgotten Crown (+110 HP, +6 ATT, +6 DEX) for pure burst; Ring of Cubed Wisdom when pairing with Ritual Robe + Soulful Mastery; swap Amulet of Restoration for tough learning runs.',
+        },
+      },
     ],
     essentialSwapouts: [
+      {
+        name: 'The Triangle',
+        slot: 'Ability',
+        source: 'The Third Dimension (Tesseract Goddess & Masquarerader)',
+        purpose: 'Personal DPS BiS Lute granting self-only 4× projectile speed + WIS-scaled bonus ATT & range.',
+      },
       {
         name: 'Snake Charmer Pungi',
         slot: 'Ability',
         source: 'Snake Pit (Stheno)',
         purpose: 'Zero-cooldown 4s Speedy + 7 passive SPD rushing tool.',
+      },
+      {
+        name: "Piper's Pan Flute",
+        slot: 'Ability',
+        source: 'Abandoned City (Mammoth Rat — Rat Extermination)',
+        purpose: '+20 HP, +2 VIT, Party Inspired (4.5s) & Luring Melody utility Lute from Rat Extermination.',
       },
       {
         name: 'Taiko Drums',
@@ -2201,6 +2391,12 @@ export const BOW_CLASSES: ClassGuide[] = [
         purpose: '70-DEX-scaling parrot summon DPS swapout.',
       },
       {
+        name: 'Snake Eye Ring',
+        slot: 'Ring',
+        source: 'Snake Pit (Stheno)',
+        purpose: 'Quick-swap ring for Speedy (and 1.6s Damaging with Awakened Draconic Gaze) on Lute cast.',
+      },
+      {
         name: 'Loot-Enchant Swap Set',
         slot: 'Utility',
         source: 'Cheap Legendary/Divine Drops',
@@ -2211,12 +2407,12 @@ export const BOW_CLASSES: ClassGuide[] = [
       {
         slot: 'Weapon',
         topPriority: ['ATT IV / Tradeoff ATT IV (top priority to patch 55 base ATT!)', 'Flurry of Blows (Neo Laser Rifle) / Overwhelming Strikes (Warmonger & Makakoyumi)', 'DEX IV'],
-        awakenedPicks: ["Swarm Tree's Wrath (Leaf Bow)", 'Soulful Mastery (Doom Bow)'],
-        avoidOrNote: 'Because Bard naturally caps 70 DEX and only 55 ATT, flat/tradeoff ATT rolls yield huge DPS gains.',
+        awakenedPicks: ['Thornswarm (Bramble Bow)', 'Coral Volley (Coral Bow)', "Swarm Tree's Wrath (Leaf Bow)", 'Soulful Mastery (Doom Bow)'],
+        avoidOrNote: 'Because Bard naturally caps 70 DEX and only 55 ATT, flat/tradeoff ATT rolls yield huge DPS gains—while Awakened Soulful Mastery on Doom Bow converts +33% bonus WIS into ATT (and vice versa).',
       },
       {
         slot: 'Ability',
-        topPriority: ['WIS IV (scales Motivational Megaphone & Lute buffs)', '% Mana Regen IV / MP Cost Reduction', 'Stat Mod Multiplier'],
+        topPriority: ['WIS IV (scales The Triangle, Motivational Megaphone & Lute buffs)', '% Mana Regen IV / MP Cost Reduction', 'Stat Mod Multiplier'],
       },
       {
         slot: 'Armor',
@@ -2225,7 +2421,8 @@ export const BOW_CLASSES: ClassGuide[] = [
       },
       {
         slot: 'Ring',
-        topPriority: ['ATT IV / Tradeoff ATT IV', '% Mana Regen IV / MP IV (Gemstone & Wretched Rags builds)', 'Flat HP IV'],
+        topPriority: ['ATT IV / Tradeoff ATT IV (or WIS IV / Tradeoff WIS IV on Ring of Cubed Wisdom)', '% Mana Regen IV / MP IV (Gemstone & Wretched Rags builds)', 'Flat HP IV'],
+        awakenedPicks: ['Draconic Gaze (Snake Eye Ring)', 'Necrotic Knowledge (Ring of Skeletal Specters)'],
         avoidOrNote: 'Maintain a separate Loot Swap Ring with Loot Bonus IV + Lucky Streak.',
       },
     ],
@@ -2242,14 +2439,14 @@ export const BOW_CLASSES: ClassGuide[] = [
         order: 2,
         primaryDungeon: 'Cultist Hideout',
         altDungeon: 'Neo Forax / Ice Citadel',
-        reason: 'Fast SPD exalts that also farm Ritual Robe (+20–25 WIS) for Megaphone scaling.',
+        reason: 'Fast SPD exalts that also farm Ritual Robe (+20–25 WIS) for The Triangle, Soulful Mastery & Megaphone scaling.',
       },
       {
         stat: 'WIS',
         order: 3,
         primaryDungeon: 'Fungal & Crystal Cavern',
         altDungeon: 'Neo Untaris',
-        reason: 'Pushes Bard’s 75 base WIS even higher for massive Motivational Megaphone burst and Lute scaling.',
+        reason: 'Pushes Bard’s 75 base WIS even higher for massive The Triangle ATT scaling, Motivational Megaphone burst, and Lute buffs.',
       },
       {
         stat: 'VIT',
@@ -2288,6 +2485,6 @@ export const BOW_CLASSES: ClassGuide[] = [
       },
     ],
     budgetCheckpoint:
-      'Resplendent Bow (or Leaf Bow) + Snake Charmer Pungi + Wavecrest Concertina + Motivational Megaphone + Robe of the Mad Scientist (or Wretched Rags) + Amulet of Restoration (or Loaded Core with 2 Alien pieces).',
+      'Resplendent Bow (or Awakened Doom Bow / Leaf Bow) + The Triangle + Snake Charmer Pungi + Wavecrest Concertina / Motivational Megaphone + Robe of the Mad Scientist / Ritual Robe (or Wretched Rags) + Ring of Cubed Wisdom / Ring of Skeletal Specters or Amulet of Restoration (or Loaded Core with 2 Alien pieces).',
   },
 ];
